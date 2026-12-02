@@ -1,0 +1,611 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T00:00:00Z",
+  "title": "Design System: Abdulrahman M. Selim",
+  "extensions": {
+    "colorMeta": {
+      "bottle-green": {
+        "role": "primary",
+        "displayName": "Bottle Green",
+        "canonical": "#0f5d4a",
+        "tonalRamp": [
+          "oklch(18% 0.03 168)",
+          "oklch(28% 0.05 168)",
+          "oklch(38% 0.07 168)",
+          "oklch(50% 0.09 168)",
+          "oklch(62% 0.1 168)",
+          "oklch(74% 0.09 168)",
+          "oklch(85% 0.06 168)",
+          "oklch(95% 0.02 168)"
+        ]
+      },
+      "green-tint": {
+        "role": "primary",
+        "displayName": "Green Tint",
+        "canonical": "#e2efe9",
+        "tonalRamp": [
+          "oklch(18% 0.03 168)",
+          "oklch(28% 0.05 168)",
+          "oklch(38% 0.07 168)",
+          "oklch(50% 0.09 168)",
+          "oklch(62% 0.1 168)",
+          "oklch(74% 0.09 168)",
+          "oklch(85% 0.06 168)",
+          "oklch(95% 0.02 168)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.005 240)",
+          "oklch(24% 0.008 240)",
+          "oklch(34% 0.01 240)",
+          "oklch(46% 0.012 240)",
+          "oklch(58% 0.012 240)",
+          "oklch(70% 0.01 240)",
+          "oklch(84% 0.006 240)",
+          "oklch(96% 0.003 240)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#15181b",
+        "tonalRamp": [
+          "oklch(15% 0.005 240)",
+          "oklch(24% 0.008 240)",
+          "oklch(34% 0.01 240)",
+          "oklch(46% 0.012 240)",
+          "oklch(58% 0.012 240)",
+          "oklch(70% 0.01 240)",
+          "oklch(84% 0.006 240)",
+          "oklch(96% 0.003 240)"
+        ]
+      },
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "#5a6068",
+        "tonalRamp": [
+          "oklch(15% 0.005 240)",
+          "oklch(24% 0.008 240)",
+          "oklch(34% 0.01 240)",
+          "oklch(46% 0.012 240)",
+          "oklch(58% 0.012 240)",
+          "oklch(70% 0.01 240)",
+          "oklch(84% 0.006 240)",
+          "oklch(96% 0.003 240)"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#d9dcdf",
+        "tonalRamp": [
+          "oklch(15% 0.005 240)",
+          "oklch(24% 0.008 240)",
+          "oklch(34% 0.01 240)",
+          "oklch(46% 0.012 240)",
+          "oklch(58% 0.012 240)",
+          "oklch(70% 0.01 240)",
+          "oklch(84% 0.006 240)",
+          "oklch(96% 0.003 240)"
+        ]
+      },
+      "night-green": {
+        "role": "primary",
+        "displayName": "Night Green",
+        "canonical": "#7fd1b2",
+        "tonalRamp": [
+          "oklch(18% 0.03 168)",
+          "oklch(28% 0.05 168)",
+          "oklch(38% 0.07 168)",
+          "oklch(50% 0.09 168)",
+          "oklch(62% 0.1 168)",
+          "oklch(74% 0.09 168)",
+          "oklch(85% 0.06 168)",
+          "oklch(95% 0.02 168)"
+        ]
+      },
+      "night-green-tint": {
+        "role": "primary",
+        "displayName": "Night Green Tint",
+        "canonical": "#18332a",
+        "tonalRamp": [
+          "oklch(18% 0.03 168)",
+          "oklch(28% 0.05 168)",
+          "oklch(38% 0.07 168)",
+          "oklch(50% 0.09 168)",
+          "oklch(62% 0.1 168)",
+          "oklch(74% 0.09 168)",
+          "oklch(85% 0.06 168)",
+          "oklch(95% 0.02 168)"
+        ]
+      },
+      "night-paper": {
+        "role": "neutral",
+        "displayName": "Night Paper",
+        "canonical": "#0f1113",
+        "tonalRamp": [
+          "oklch(15% 0.005 240)",
+          "oklch(24% 0.008 240)",
+          "oklch(34% 0.01 240)",
+          "oklch(46% 0.012 240)",
+          "oklch(58% 0.012 240)",
+          "oklch(70% 0.01 240)",
+          "oklch(84% 0.006 240)",
+          "oklch(96% 0.003 240)"
+        ]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "canonical": "#e8ebed",
+        "tonalRamp": [
+          "oklch(15% 0.005 240)",
+          "oklch(24% 0.008 240)",
+          "oklch(34% 0.01 240)",
+          "oklch(46% 0.012 240)",
+          "oklch(58% 0.012 240)",
+          "oklch(70% 0.01 240)",
+          "oklch(84% 0.006 240)",
+          "oklch(96% 0.003 240)"
+        ]
+      },
+      "night-graphite": {
+        "role": "neutral",
+        "displayName": "Night Graphite",
+        "canonical": "#9ba3aa",
+        "tonalRamp": [
+          "oklch(15% 0.005 240)",
+          "oklch(24% 0.008 240)",
+          "oklch(34% 0.01 240)",
+          "oklch(46% 0.012 240)",
+          "oklch(58% 0.012 240)",
+          "oklch(70% 0.01 240)",
+          "oklch(84% 0.006 240)",
+          "oklch(96% 0.003 240)"
+        ]
+      },
+      "night-hairline": {
+        "role": "neutral",
+        "displayName": "Night Hairline",
+        "canonical": "#2b3035",
+        "tonalRamp": [
+          "oklch(15% 0.005 240)",
+          "oklch(24% 0.008 240)",
+          "oklch(34% 0.01 240)",
+          "oklch(46% 0.012 240)",
+          "oklch(58% 0.012 240)",
+          "oklch(70% 0.01 240)",
+          "oklch(84% 0.006 240)",
+          "oklch(96% 0.003 240)"
+        ]
+      },
+      "hc-green": {
+        "role": "primary",
+        "displayName": "HC Green",
+        "canonical": "#00513c",
+        "tonalRamp": [
+          "oklch(18% 0.03 168)",
+          "oklch(28% 0.05 168)",
+          "oklch(38% 0.07 168)",
+          "oklch(50% 0.09 168)",
+          "oklch(62% 0.1 168)",
+          "oklch(74% 0.09 168)",
+          "oklch(85% 0.06 168)",
+          "oklch(95% 0.02 168)"
+        ]
+      },
+      "hc-green-tint": {
+        "role": "primary",
+        "displayName": "HC Green Tint",
+        "canonical": "#cdeadd",
+        "tonalRamp": [
+          "oklch(18% 0.03 168)",
+          "oklch(28% 0.05 168)",
+          "oklch(38% 0.07 168)",
+          "oklch(50% 0.09 168)",
+          "oklch(62% 0.1 168)",
+          "oklch(74% 0.09 168)",
+          "oklch(85% 0.06 168)",
+          "oklch(95% 0.02 168)"
+        ]
+      },
+      "hc-ink": {
+        "role": "neutral",
+        "displayName": "HC Ink",
+        "canonical": "#000000",
+        "tonalRamp": [
+          "oklch(15% 0.005 240)",
+          "oklch(24% 0.008 240)",
+          "oklch(34% 0.01 240)",
+          "oklch(46% 0.012 240)",
+          "oklch(58% 0.012 240)",
+          "oklch(70% 0.01 240)",
+          "oklch(84% 0.006 240)",
+          "oklch(96% 0.003 240)"
+        ]
+      },
+      "hc-graphite": {
+        "role": "neutral",
+        "displayName": "HC Graphite",
+        "canonical": "#000000",
+        "tonalRamp": [
+          "oklch(15% 0.005 240)",
+          "oklch(24% 0.008 240)",
+          "oklch(34% 0.01 240)",
+          "oklch(46% 0.012 240)",
+          "oklch(58% 0.012 240)",
+          "oklch(70% 0.01 240)",
+          "oklch(84% 0.006 240)",
+          "oklch(96% 0.003 240)"
+        ]
+      },
+      "hc-hairline": {
+        "role": "neutral",
+        "displayName": "HC Hairline",
+        "canonical": "#3d3d3d",
+        "tonalRamp": [
+          "oklch(15% 0.005 240)",
+          "oklch(24% 0.008 240)",
+          "oklch(34% 0.01 240)",
+          "oklch(46% 0.012 240)",
+          "oklch(58% 0.012 240)",
+          "oklch(70% 0.01 240)",
+          "oklch(84% 0.006 240)",
+          "oklch(96% 0.003 240)"
+        ]
+      },
+      "hc-night-green": {
+        "role": "primary",
+        "displayName": "HC Night Green",
+        "canonical": "#a3f5d5",
+        "tonalRamp": [
+          "oklch(18% 0.03 168)",
+          "oklch(28% 0.05 168)",
+          "oklch(38% 0.07 168)",
+          "oklch(50% 0.09 168)",
+          "oklch(62% 0.1 168)",
+          "oklch(74% 0.09 168)",
+          "oklch(85% 0.06 168)",
+          "oklch(95% 0.02 168)"
+        ]
+      },
+      "hc-night-green-tint": {
+        "role": "primary",
+        "displayName": "HC Night Green Tint",
+        "canonical": "#0b3b2b",
+        "tonalRamp": [
+          "oklch(18% 0.03 168)",
+          "oklch(28% 0.05 168)",
+          "oklch(38% 0.07 168)",
+          "oklch(50% 0.09 168)",
+          "oklch(62% 0.1 168)",
+          "oklch(74% 0.09 168)",
+          "oklch(85% 0.06 168)",
+          "oklch(95% 0.02 168)"
+        ]
+      },
+      "hc-night-paper": {
+        "role": "neutral",
+        "displayName": "HC Night Paper",
+        "canonical": "#000000",
+        "tonalRamp": [
+          "oklch(15% 0.005 240)",
+          "oklch(24% 0.008 240)",
+          "oklch(34% 0.01 240)",
+          "oklch(46% 0.012 240)",
+          "oklch(58% 0.012 240)",
+          "oklch(70% 0.01 240)",
+          "oklch(84% 0.006 240)",
+          "oklch(96% 0.003 240)"
+        ]
+      },
+      "hc-night-ink": {
+        "role": "neutral",
+        "displayName": "HC Night Ink",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.005 240)",
+          "oklch(24% 0.008 240)",
+          "oklch(34% 0.01 240)",
+          "oklch(46% 0.012 240)",
+          "oklch(58% 0.012 240)",
+          "oklch(70% 0.01 240)",
+          "oklch(84% 0.006 240)",
+          "oklch(96% 0.003 240)"
+        ]
+      },
+      "hc-night-graphite": {
+        "role": "neutral",
+        "displayName": "HC Night Graphite",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.005 240)",
+          "oklch(24% 0.008 240)",
+          "oklch(34% 0.01 240)",
+          "oklch(46% 0.012 240)",
+          "oklch(58% 0.012 240)",
+          "oklch(70% 0.01 240)",
+          "oklch(84% 0.006 240)",
+          "oklch(96% 0.003 240)"
+        ]
+      },
+      "hc-night-hairline": {
+        "role": "neutral",
+        "displayName": "HC Night Hairline",
+        "canonical": "#c2c2c2",
+        "tonalRamp": [
+          "oklch(15% 0.005 240)",
+          "oklch(24% 0.008 240)",
+          "oklch(34% 0.01 240)",
+          "oklch(46% 0.012 240)",
+          "oklch(58% 0.012 240)",
+          "oklch(70% 0.01 240)",
+          "oklch(84% 0.006 240)",
+          "oklch(96% 0.003 240)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The owner's name only, two lines."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Publication year groups."
+      },
+      "section-label": {
+        "displayName": "Section Label",
+        "purpose": "Margin-index section labels with graphite numbers."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The one opening paragraph, 32em measure."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Research-setting headings."
+      },
+      "title-small": {
+        "displayName": "Title Small",
+        "purpose": "Paper titles, 40em measure."
+      },
+      "body-long": {
+        "displayName": "Body Long",
+        "purpose": "Intro and section-intro paragraphs, 38em measure."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Base text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Index, metadata, buttons, filters, choices."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Counts, roles, hints."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The one easing (--ease)."
+      },
+      {
+        "name": "index-marker",
+        "value": "transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s linear",
+        "purpose": "Square travelling along the index to the current section; transition off under prefers-reduced-motion."
+      },
+      {
+        "name": "paper-flash",
+        "value": "2.6s cubic-bezier(0.16, 1, 0.3, 1); green tint held to 35%, then fades",
+        "purpose": "Marks a paper after a proof link jumps to it. A colour fade with no movement; the build does not disable it under reduced motion."
+      },
+      {
+        "name": "smooth-scroll",
+        "value": "scroll-behavior: smooth",
+        "purpose": "Anchor jumps; auto under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "index-note",
+        "value": "1359px"
+      },
+      {
+        "name": "two-row-head",
+        "value": "1199px (also forced at any width by data-text large/larger)"
+      },
+      {
+        "name": "single-column",
+        "value": "899px"
+      },
+      {
+        "name": "static-head",
+        "value": "759px"
+      },
+      {
+        "name": "stacked-colophon-large-text",
+        "value": "599px"
+      },
+      {
+        "name": "sticky-margin",
+        "value": "min-width 900px and min-height 640px"
+      }
+    ],
+    "readingSettings": [
+      {
+        "name": "data-theme",
+        "value": "light | dark | absent (follow system)"
+      },
+      {
+        "name": "data-text",
+        "value": "large = 118.75%, larger = 137.5% root font size"
+      },
+      {
+        "name": "data-contrast",
+        "value": "high: darker greys and green, --line 2px"
+      },
+      {
+        "name": "easy-read",
+        "value": "class on html: +0.035em letter spacing, +0.14em word spacing, 1.85 line-height"
+      }
+    ],
+    "brandMark": {
+      "name": "AMS monogram",
+      "source": "src/components/Monogram.jsx",
+      "fill": "currentColor",
+      "placements": [
+        "running head, 1.75rem tall, decorative",
+        "Contact margin sign-off, up to 12rem wide, labelled",
+        "favicon"
+      ],
+      "files": [
+        "public/brand/ams-monogram.svg",
+        "public/brand/ams-logo.svg"
+      ]
+    },
+    "emailPolicy": "No complete address in page or repo; display name [at] domain; mailto assembled on interaction.",
+    "publications": {
+      "titleTag": "h4",
+      "track": "bib field track; never guessed",
+      "startHere": "bib field selected (rank)",
+      "filters": "faceted counts; zero options disabled; disclosure on one column"
+    },
+    "figure": "One figure from the owner's own papers after the first intro paragraph; inverted in dark mode; no stock or generated imagery.",
+    "readingGuide": "Formerly easy read: bold word starts plus wider spacing."
+  },
+  "components": [
+    {
+      "name": "Text Button",
+      "kind": "button",
+      "refersTo": "text-button",
+      "description": "Default action: looks like a link. Copy BibTeX, copy email.",
+      "html": "<button class=\"ds-text-button\" type=\"button\">Copy BibTeX</button>",
+      "css": ".ds-text-button{padding:0;border:0;background:none;color:var(--accent,#0f5d4a);font-family:var(--font,'Atkinson Hyperlegible Next Variable','Atkinson Hyperlegible Next',system-ui,sans-serif);font-size:0.9375rem;cursor:pointer;text-decoration:underline;text-decoration-thickness:var(--line,1px);text-underline-offset:0.22em}.ds-text-button:hover{text-decoration-thickness:calc(var(--line,1px) + 1px)}.ds-text-button:focus-visible{outline:2px solid var(--accent,#0f5d4a);outline-offset:3px}"
+    },
+    {
+      "name": "Square Button",
+      "kind": "button",
+      "refersTo": "action-button",
+      "description": "Tool controls only: Reading options and read-aloud. Inverts on hover or when open.",
+      "html": "<button class=\"ds-action\" type=\"button\" aria-expanded=\"false\">Reading options</button>",
+      "css": ".ds-action{padding:0.4rem 0.8rem;border:1.5px solid var(--ink,#15181b);border-radius:0;background:var(--bg,#fff);color:var(--ink,#15181b);font-family:var(--font,'Atkinson Hyperlegible Next Variable','Atkinson Hyperlegible Next',system-ui,sans-serif);font-size:0.9375rem;font-weight:700;cursor:pointer}.ds-action:hover,.ds-action[aria-expanded=true]{background:var(--ink,#15181b);color:var(--bg,#fff)}.ds-action:focus-visible{outline:2px solid var(--accent,#0f5d4a);outline-offset:3px}"
+    },
+    {
+      "name": "Section Index",
+      "kind": "nav",
+      "refersTo": "running-head",
+      "description": "Running-head index; current section in 700 with a green square above its label.",
+      "html": "<nav class=\"ds-index\"><ul><li><a href=\"#\">Research</a></li><li><span class=\"ds-index-mark\"></span><a href=\"#\" class=\"is-current\">Publications <span class=\"ds-num\">26</span></a></li><li><a href=\"#\">Contact</a></li></ul></nav>",
+      "css": ".ds-index{background:var(--bg,#fff);border-bottom:1px solid var(--rule,#d9dcdf);padding-top:0.6rem;font-family:var(--font,'Atkinson Hyperlegible Next Variable','Atkinson Hyperlegible Next',system-ui,sans-serif);}.ds-index ul{display:flex;gap:1.25rem;margin:0;padding:0;list-style:none}.ds-index li{position:relative}.ds-index a{display:inline-flex;gap:0.35rem;align-items:baseline;padding:0.55rem 0 0.7rem;color:var(--ink,#15181b);font-size:0.9375rem;text-decoration:none}.ds-index a:hover{text-decoration:underline}.ds-index a.is-current{font-weight:700}.ds-num{color:var(--muted,#5a6068);font-size:0.8125rem;font-weight:400;font-variant-numeric:tabular-nums}.ds-index-mark{position:absolute;left:0;top:0;margin-top:-0.5rem;width:0.5rem;height:0.5rem;background:var(--accent,#0f5d4a)}.ds-index a:focus-visible{outline:2px solid var(--accent,#0f5d4a);outline-offset:3px}"
+    },
+    {
+      "name": "Filter Option",
+      "kind": "chip",
+      "refersTo": "filter-option",
+      "description": "Margin filter row; selected shows a green square and 700 weight.",
+      "html": "<ul class=\"ds-filters\"><li><button class=\"ds-filter is-on\" type=\"button\"><span class=\"ds-mark\"></span><span class=\"ds-fname\">Eye tracking</span><span class=\"ds-num\">14</span></button></li><li><button class=\"ds-filter\" type=\"button\"><span class=\"ds-mark\"></span><span class=\"ds-fname\">Explainable AI</span><span class=\"ds-num\">7</span></button></li></ul>",
+      "css": ".ds-filters{margin:0;padding:0;list-style:none;width:16rem}.ds-filter{display:flex;align-items:baseline;gap:0.5rem;width:100%;padding:0.26rem 0;border:0;background:none;color:var(--ink,#15181b);font-family:var(--font,'Atkinson Hyperlegible Next Variable','Atkinson Hyperlegible Next',system-ui,sans-serif);font-size:0.9375rem;text-align:left;cursor:pointer}.ds-mark{align-self:center;display:inline-block;width:0.5rem;height:0.5rem;background:var(--accent,#0f5d4a);visibility:hidden}.ds-filter.is-on{font-weight:700}.ds-filter.is-on .ds-mark{visibility:visible}.ds-filter:hover .ds-fname{text-decoration:underline;text-underline-offset:0.22em}.ds-filter .ds-num{margin-left:auto;color:var(--muted,#5a6068);font-weight:400;font-variant-numeric:tabular-nums}.ds-filter:focus-visible{outline:2px solid var(--accent,#0f5d4a);outline-offset:3px}"
+    },
+    {
+      "name": "Status Mark",
+      "kind": "custom",
+      "refersTo": "square-mark",
+      "description": "Research status: filled, half, outline square, always beside its word.",
+      "html": "<p class=\"ds-status ds-done\"><span class=\"ds-smark\"></span>Completed</p><p class=\"ds-status ds-half\"><span class=\"ds-smark\"></span>System built</p><p class=\"ds-status\"><span class=\"ds-smark\"></span>Planned</p>",
+      "css": ".ds-status{display:flex;align-items:center;gap:0.45rem;margin:0.4rem 0;color:var(--ink,#15181b);font-family:var(--font,'Atkinson Hyperlegible Next Variable','Atkinson Hyperlegible Next',system-ui,sans-serif);font-size:0.875rem;font-weight:700}.ds-smark{display:inline-block;width:0.7rem;height:0.7rem;border:2px solid var(--accent,#0f5d4a);background:transparent}.ds-done .ds-smark{background:var(--accent,#0f5d4a)}.ds-half .ds-smark{background:linear-gradient(90deg,var(--accent,#0f5d4a) 50%,transparent 50%)}"
+    },
+    {
+      "name": "Reading Choice",
+      "kind": "input",
+      "refersTo": "reading-panel",
+      "description": "Radio-backed choice inside the 2px-bordered reading panel; selected fills the square.",
+      "html": "<fieldset class=\"ds-choice\"><legend>Text size</legend><label class=\"ds-opt is-on\"><input type=\"radio\" name=\"t\" checked><span class=\"ds-cm\"></span>Standard</label><label class=\"ds-opt\"><input type=\"radio\" name=\"t\"><span class=\"ds-cm\"></span>Large</label><label class=\"ds-opt\"><input type=\"radio\" name=\"t\"><span class=\"ds-cm\"></span>Larger</label></fieldset>",
+      "css": ".ds-choice{margin:0;padding:1.1rem 1.2rem 1rem;border:2px solid var(--ink,#15181b);background:var(--bg,#fff);color:var(--ink,#15181b);font-family:var(--font,'Atkinson Hyperlegible Next Variable','Atkinson Hyperlegible Next',system-ui,sans-serif);}.ds-choice legend{float:left;width:100%;margin-bottom:0.35rem;padding:0;font-size:0.9375rem;font-weight:700}.ds-opt{position:relative;display:inline-flex;align-items:center;gap:0.45rem;margin-right:1.1rem;padding:0.2rem 0;font-size:0.9375rem;cursor:pointer}.ds-opt input{position:absolute;width:1px;height:1px;opacity:0}.ds-cm{display:inline-block;width:0.75rem;height:0.75rem;border:1.5px solid var(--muted,#5a6068)}.ds-opt.is-on{font-weight:700}.ds-opt.is-on .ds-cm{border-color:var(--accent,#0f5d4a);background:var(--accent,#0f5d4a)}.ds-opt:focus-within{outline:2px solid var(--accent,#0f5d4a);outline-offset:3px}"
+    },
+    {
+      "name": "Section with Margin Index",
+      "kind": "card",
+      "refersTo": "section",
+      "description": "2px ink rule, label in the margin columns, hairline rows on an 8-column sub-grid in the body.",
+      "html": "<section class=\"ds-sec\"><h2 class=\"ds-sec-label\"><span class=\"ds-num\">03</span>Recent</h2><ol class=\"ds-rows\"><li><span class=\"ds-date\">Nov 2026</span><p>Attended ICMI 2026, Naples.</p></li><li><span class=\"ds-date\">Sep 2026</span><p>Students' Best Paper Award, EMERGE workshop, MICCAI 2026.</p></li></ol></section>",
+      "css": ".ds-sec{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap,24px);padding-top:1.1rem;border-top:2px solid var(--ink,#15181b);color:var(--ink,#15181b);font-family:var(--font,'Atkinson Hyperlegible Next Variable','Atkinson Hyperlegible Next',system-ui,sans-serif);font-size:1.0625rem;line-height:1.55}.ds-sec-label{grid-column:1/4;display:flex;gap:0.55rem;align-items:baseline;margin:0;font-size:1.375rem;font-weight:800;line-height:1.2;letter-spacing:-0.01em}.ds-sec-label .ds-num{color:var(--muted,#5a6068);font-size:1rem;font-weight:400}.ds-rows{grid-column:5/13;margin:0;padding:0;list-style:none}.ds-rows li{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));column-gap:var(--gap,24px);padding:0.95rem 0 1rem;border-top:1px solid var(--rule,#d9dcdf)}.ds-rows li:first-child{padding-top:0;border-top:0}.ds-date{grid-column:1/3;color:var(--muted,#5a6068);font-size:0.9375rem;font-variant-numeric:tabular-nums}.ds-rows p{grid-column:3/9;margin:0}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Institute Grid",
+    "overview": "One researcher's page set the way a German research institute prints its annual report: an asymmetric 12-column grid, a left margin that labels every section with its name and count, a heavy ink rule opening each section and hairlines between rows. The page reads like a document, not an app. Nothing floats, nothing is rounded, nothing glows; hierarchy comes from weight, size, and position in the grid.\n\nA single family, Atkinson Hyperlegible Next, carries every role from the 800-weight name down to 13px captions. It was designed for low-vision readers, and the system follows that through: reading settings (theme, text size, contrast, easy read, read aloud) are first-class, set on the root element, and every layout decision has to survive the largest text size. Colour is rationed. One bottle green marks links, the owner's name in author lists, and current or active state; everything else is ink, graphite, and paper.\n\nState is drawn, not coloured. A small square is the page's one symbol: filled, half-filled, or outlined for research status, filled for a selected filter or reading choice, and a single square that travels along the section index to the current section.",
+    "keyCharacteristics": [
+      "12-column grid; margin index in columns 1-3, body in columns 5-12, 8-column sub-grids inside the body.",
+      "One typeface at every size, weight doing the work of hierarchy.",
+      "One accent, used only by role (link, owner's name, current/active state).",
+      "2px ink rule opens a section; 1px hairlines separate rows.",
+      "The square mark is the only state symbol.",
+      "Flat, square, borderless-by-default; no shadows, no radius, no pills.",
+      "Reading settings live on `<html>` and re-tune the whole page from tokens."
+    ],
+    "rules": [
+      {
+        "name": "The Rationed Green Rule",
+        "body": "Green means \"link\", \"this is him\", or \"this is the current/active state\". It is never decoration, never a heading colour, never a background block.",
+        "section": "colors"
+      },
+      {
+        "name": "The Token-Only Colour Rule",
+        "body": "Every colour comes from the six custom properties (`--bg`, `--ink`, `--muted`, `--rule`, `--accent`, `--accent-tint`) so the dark and high-contrast variants apply everywhere without per-component overrides.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Every role, from the display name to the smallest caption, is set in Atkinson Hyperlegible Next. Hierarchy comes from weight (400 / 700 / 800) and size, never from a second face.",
+        "section": "typography"
+      },
+      {
+        "name": "The Literal Label Rule",
+        "body": "Section and filter labels are plain nouns with their counts in graphite tabular figures. No uppercase tracked kickers above headings.",
+        "section": "typography"
+      },
+      {
+        "name": "The Margin Index Rule",
+        "body": "Every section names itself in the left margin (columns 1-3); content never starts in the margin and labels never sit above content in the body.",
+        "section": "layout"
+      },
+      {
+        "name": "The Largest-Text Rule",
+        "body": "A layout is only done when it holds at `data-text=\"larger\"`; the head reflows to two rows rather than overflowing.",
+        "section": "layout"
+      },
+      {
+        "name": "The Printed Page Rule",
+        "body": "Nothing casts a shadow. When something must sit above the page, it gets paper ground and a 2px ink border.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** put every new section on the 12-column grid with its label in columns 1-3 and content in 5-12, opened by a 2px ink rule.",
+      "**Do** separate rows with 1px `--rule` hairlines and nothing else.",
+      "**Do** express state with the square mark (filled, half, outline) plus a word or weight change.",
+      "**Do** make actions text buttons by default; reserve the square ink-bordered button for tool controls.",
+      "**Do** take every colour from the six custom properties and size type in rem, so theme, contrast, and text size settings apply.",
+      "**Do** check new layouts at `data-text=\"larger\"` and in high contrast."
+    ],
+    "donts": [
+      "**Don't** use a second typeface, including for numbers or labels.",
+      "**Don't** use green for headings, backgrounds, or decoration.",
+      "**Don't** round corners, use pill shapes, or add shadows.",
+      "**Don't** add icons, emoji, coloured venue badges, or cards; the square mark is the only symbol, and the AMS monogram the only brand mark.",
+      "**Don't** recolour the monogram green, stretch it, crop it, or set it beside the original wordmark.",
+      "**Don't** add uppercase tracked kickers or eyebrows above headings.",
+      "**Don't** add motion beyond the travelling index marker and the brief jump highlight."
+    ]
+  }
+}

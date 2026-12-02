@@ -1,0 +1,21 @@
+node_modules
+dist
+.DS_Store
+*.local
+.vscode
+
+# Private source material: never publish these.
+# The CV source contains a phone number; the pitch deck is unpublished.
+Abdulrahman_CV.zip
+Files/
+# CV source and the application version contain the phone number.
+CV/
+
+# Impeccable working files (screenshots, decision mocks)
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/live/
+
+# Local tool state
+.claude/settings.local.json
+.impeccable/hook.cache.json

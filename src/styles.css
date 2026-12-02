@@ -1,0 +1,1725 @@
+/* ==========================================================================
+   Institute Grid
+   A research report's grid: a 12-column page with a left margin index, set in
+   Atkinson Hyperlegible Next. One bottle green, used only for links, the
+   owner's name in author lists, and the current or active state.
+   ========================================================================== */
+
+:root {
+  --bg: #ffffff;
+  --ink: #15181b;
+  --muted: #5a6068;
+  --rule: #d9dcdf;
+  --accent: #0f5d4a;
+  --accent-tint: #e2efe9;
+  --line: 1px;
+  --font: 'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  --pad: clamp(20px, 4.5vw, 64px);
+  --gap: clamp(16px, 1.9vw, 28px);
+  --maxw: 1440px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: light;
+}
+
+/* Dark: the same report printed on near-black. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg: #0f1113;
+    --ink: #e8ebed;
+    --muted: #9ba3aa;
+    --rule: #2b3035;
+    --accent: #7fd1b2;
+    --accent-tint: #18332a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme='dark'] {
+  --bg: #0f1113;
+  --ink: #e8ebed;
+  --muted: #9ba3aa;
+  --rule: #2b3035;
+  --accent: #7fd1b2;
+  --accent-tint: #18332a;
+  color-scheme: dark;
+}
+
+/* High contrast: pure black on white (white on black when dark). The greys
+   become ink, so hierarchy rests on size and weight alone; text is one step
+   heavier, and rules and underlines are twice as thick. */
+:root[data-contrast='high'] {
+  --ink: #000000;
+  --muted: #000000;
+  --rule: #3d3d3d;
+  --accent: #00513c;
+  --accent-tint: #cdeadd;
+  --line: 2px;
+}
+:root[data-theme='dark'][data-contrast='high'] {
+  --bg: #000000;
+  --ink: #ffffff;
+  --muted: #ffffff;
+  --rule: #c2c2c2;
+  --accent: #a3f5d5;
+  --accent-tint: #0b3b2b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme])[data-contrast='high'] {
+    --bg: #000000;
+    --ink: #ffffff;
+    --muted: #ffffff;
+    --rule: #c2c2c2;
+    --accent: #a3f5d5;
+    --accent-tint: #0b3b2b;
+  }
+}
+:root[data-contrast='high'] body {
+  font-weight: 500;
+}
+:root[data-contrast='high'] .sec {
+  border-top-width: 4px;
+}
+:root[data-contrast='high'] :focus-visible {
+  outline-width: 3px;
+}
+
+/* Text size: everything is set in rem, so one root change scales the page. */
+:root[data-text='large'] {
+  font-size: 118.75%;
+}
+:root[data-text='larger'] {
+  font-size: 137.5%;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+  caret-color: var(--accent);
+  scrollbar-color: var(--muted) var(--bg);
+}
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+p,
+h1,
+h2,
+h3,
+h4,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+img {
+  max-width: 100%;
+}
+a {
+  color: var(--accent);
+  text-decoration-line: underline;
+  text-decoration-thickness: var(--line);
+  text-underline-offset: 0.22em;
+}
+a:hover {
+  text-decoration-thickness: calc(var(--line) + 1px);
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+main:focus {
+  outline: none;
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.skip {
+  position: absolute;
+  left: var(--pad);
+  top: -10rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 700;
+}
+.skip:focus {
+  top: 0.5rem;
+}
+
+/* The square mark: the page's one state symbol. */
+.mark {
+  display: inline-block;
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--accent);
+}
+
+.text-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: var(--line);
+  text-underline-offset: 0.22em;
+}
+.text-button:hover {
+  text-decoration-thickness: calc(var(--line) + 1px);
+}
+
+.action {
+  padding: 0.4rem 0.8rem;
+  border: 1.5px solid var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.action:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+/* ---------- Running head ---------- */
+.head {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--bg);
+  border-bottom: var(--line) solid var(--rule);
+}
+.head-inner {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  align-items: center;
+  max-width: var(--maxw);
+  min-height: 4rem;
+  margin: 0 auto;
+  padding: 0 var(--pad);
+}
+.head-name {
+  grid-column: 1 / 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  justify-self: start;
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.head-name:hover span {
+  text-decoration: underline;
+  text-decoration-thickness: var(--line);
+  text-underline-offset: 0.22em;
+}
+/* The AMS monogram (brand mark): ink only, never green, never decorated. */
+.head-mark {
+  flex: none;
+  width: auto;
+  height: 1.75rem;
+}
+.head-tools {
+  grid-column: 5 / 13;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+/* At large text sizes the index scrolls sideways rather than running under
+   the Reading options button. The padding (cancelled by the negative margin)
+   leaves room for the focus ring, which the scroll box would otherwise clip. */
+.index {
+  min-width: 0;
+  margin: -6px;
+  padding: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.index-mobile {
+  display: none;
+}
+.index ul {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.05rem;
+}
+.index a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  padding: 0.55rem 0 0.7rem;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.index a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: var(--line);
+}
+.index a.is-current {
+  font-weight: 700;
+}
+.index .num,
+.index-cv-note {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+/* One marker travels beneath the labels to the current section. */
+.index-marker {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-top: -0.5rem;
+  background: var(--accent);
+  pointer-events: none;
+  transition:
+    transform 0.55s var(--ease),
+    opacity 0.2s linear;
+}
+
+/* ---------- Reading options ---------- */
+.reading {
+  position: relative;
+  margin-left: auto;
+}
+.reading-toggle {
+  padding: 0.45rem 0.8rem;
+  border: 1.5px solid var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.reading-toggle:hover,
+.reading-toggle[aria-expanded='true'] {
+  background: var(--ink);
+  color: var(--bg);
+}
+.reading-panel {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  right: 0;
+  z-index: 30;
+  display: grid;
+  gap: 1.1rem;
+  width: min(23rem, calc(100vw - 2 * var(--pad)));
+  max-height: calc(100vh - 6rem);
+  overflow: auto;
+  padding: 1.1rem 1.2rem 1rem;
+  border: 2px solid var(--ink);
+  background: var(--bg);
+}
+.reading-panel[hidden] {
+  display: none;
+}
+.choice {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.choice legend {
+  margin-bottom: 0.35rem;
+  padding: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+.choice .choice {
+  margin-top: 0.4rem;
+}
+.choice .choice legend {
+  font-weight: 400;
+  color: var(--muted);
+}
+.choice-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.1rem;
+}
+.choice-option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.2rem 0;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+.choice-option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.choice-option .mark {
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 1.5px solid var(--muted);
+  background: transparent;
+}
+.choice-option.is-on {
+  font-weight: 700;
+}
+.choice-option.is-on .mark {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.choice-option:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.choice-hint {
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+.choice-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+.reading-foot {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 0.8rem;
+  border-top: var(--line) solid var(--rule);
+  font-size: 0.9375rem;
+}
+
+.reader-bar {
+  position: fixed;
+  bottom: 1.25rem;
+  left: 50%;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.6rem 0.5rem 0.9rem;
+  border: 2px solid var(--ink);
+  background: var(--bg);
+  transform: translateX(-50%);
+}
+.reader-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-right: 0.3rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+/* The block being read aloud: a tinted field, drawn with an outline so it
+   needs no shadow. */
+.is-speaking {
+  background: var(--accent-tint);
+  outline: 0.4rem solid var(--accent-tint);
+}
+
+/* ---------- Page and grid ---------- */
+.page {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 var(--pad);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  /* Extra colophon height goes to the text row, keeping name and lead as one
+     lockup. */
+  grid-template-rows: auto 1fr;
+  column-gap: var(--gap);
+  padding-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+.hero-name {
+  grid-column: 5 / 13;
+  grid-row: 1;
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  /* The vw cap keeps "Abdulrahman" on one line on a phone at any text size. */
+  font-size: min(clamp(3rem, 1.2rem + 5.8vw, 6.5rem), 14.5vw);
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+}
+.hero-name span {
+  display: block;
+}
+/* The AMS monogram closes the name like a signature, its letters standing on
+   the name's baseline. Ink only, like every use of the mark. */
+.hero-name-last {
+  white-space: nowrap;
+}
+.hero-mark {
+  display: inline-block;
+  width: auto;
+  height: 0.6em;
+  margin-left: 0.3em;
+  vertical-align: baseline;
+  color: var(--ink);
+}
+.colophon {
+  grid-column: 1 / 4;
+  grid-row: 1 / span 2;
+  align-self: start;
+  padding-top: 0.5rem;
+}
+.colophon-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+/* The portrait sits on clean white; on the white page a hairline under it
+   gives it a floor, like a plate in a report. */
+.colophon-photo {
+  display: block;
+  border-bottom: var(--line) solid var(--ink);
+}
+.colophon-text {
+  margin-top: 1.1rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.colophon-text p + p,
+.colophon-text p + ul {
+  margin-top: 0.8rem;
+}
+.colophon-more {
+  margin-top: 0.8rem;
+}
+.colophon-links li {
+  line-height: 1.75;
+}
+.colophon-text a {
+  overflow-wrap: break-word;
+}
+.colophon-mail + .colophon-mail {
+  margin-top: 0.5rem;
+}
+/* The work place, with a small pin. Icons are line drawings in the text
+   colour, sized to the text, and used only where they add meaning. */
+.icon {
+  flex: none;
+  width: 0.95em;
+  height: 0.95em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.colophon-place {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.2rem;
+}
+.colophon-place .icon {
+  color: var(--muted);
+}
+.colophon-role {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+.hero-text {
+  grid-column: 5 / 13;
+  grid-row: 2;
+}
+/* Research interests: a keyword line under the name, like the keywords of a
+   paper. The label is 700 ink, the terms ink, the separators graphite; it
+   sits between two hairlines so it reads as one line of reference. */
+.interests {
+  max-width: 46em;
+  margin-bottom: clamp(1.5rem, 2.6vw, 2.25rem);
+  padding: 0.7rem 0;
+  border-top: var(--line) solid var(--rule);
+  border-bottom: var(--line) solid var(--rule);
+  font-size: 1rem;
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+.interests-label {
+  margin-right: 0.9rem;
+  font-weight: 700;
+}
+.interest {
+  white-space: nowrap;
+}
+.interest-sep {
+  color: var(--muted);
+}
+.lead {
+  max-width: 32em;
+  font-size: clamp(1.25rem, 1rem + 0.75vw, 1.5625rem);
+  line-height: 1.42;
+  letter-spacing: -0.005em;
+  text-wrap: pretty;
+}
+.intro {
+  max-width: 38em;
+  margin-top: 1.25rem;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.lead + .intro {
+  margin-top: 1.75rem;
+}
+
+/* One figure from the work, set like a figure in a report: the image on the
+   page ground, a graphite caption below. */
+.hero-figure {
+  max-width: 38em;
+  margin: 1.75rem 0 0;
+}
+.hero-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.hero-figure figcaption {
+  margin-top: 0.6rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.hero-figure + .intro {
+  margin-top: 1.75rem;
+}
+/* A figure from the paper under each research setting, across the whole
+   row so that its labels stay legible. */
+.setting-figure {
+  grid-column: 1 / -1;
+  margin: 1.5rem 0 0;
+}
+.setting-figure figcaption {
+  max-width: 46em;
+}
+.setting-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.setting-figure figcaption {
+  margin-top: 0.6rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+:root[data-theme='dark'] .setting-figure img {
+  filter: brightness(0.88);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .setting-figure img {
+    filter: brightness(0.88);
+  }
+}
+
+/* ---------- Sections ---------- */
+.sec {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  margin-top: clamp(4.5rem, 9vw, 8rem);
+  padding-top: 1.1rem;
+  border-top: 2px solid var(--ink);
+}
+.sec-index {
+  grid-column: 1 / 4;
+  align-self: start;
+}
+.sec-label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.sec-label .num {
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 400;
+}
+.sec-body {
+  grid-column: 5 / 13;
+  min-width: 0;
+}
+.section-intro {
+  max-width: 38em;
+  margin-bottom: 1.75rem;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+.sub-label {
+  margin-bottom: 0.9rem;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+@media (min-width: 900px) and (min-height: 640px) {
+  .sec-index {
+    position: sticky;
+    top: 5.25rem;
+  }
+  /* The filter column can outgrow a short window at large text sizes. */
+  #publications .sec-index {
+    max-height: calc(100vh - 6.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+}
+
+/* ---------- Research ---------- */
+.setting {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  column-gap: var(--gap);
+  padding: 1.4rem 0 1.6rem;
+  border-top: var(--line) solid var(--rule);
+}
+.setting:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.setting-head {
+  grid-column: 1 / 4;
+}
+.setting-head h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.setting-actor {
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.setting-body {
+  grid-column: 4 / 9;
+}
+.setting-body > p:first-child {
+  max-width: 36em;
+  line-height: 1.6;
+}
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.55rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.status .mark {
+  width: 0.7rem;
+  height: 0.7rem;
+  border: 2px solid var(--accent);
+  background: transparent;
+}
+.status-done .mark {
+  background: var(--accent);
+}
+.status-half .mark {
+  background: linear-gradient(90deg, var(--accent) 50%, transparent 50%);
+}
+.row-date .status {
+  margin-top: 0;
+  color: var(--muted);
+  font-weight: 400;
+}
+.paper-links {
+  margin-top: 0.55rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.paper-links a,
+.author {
+  white-space: nowrap;
+}
+.other {
+  margin-top: 3rem;
+}
+.other-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem var(--gap);
+}
+.other-list li {
+  padding-top: 0.9rem;
+  border-top: var(--line) solid var(--rule);
+}
+.other-list h4 {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.other-list p {
+  margin-top: 0.35rem;
+  font-size: 0.9375rem;
+}
+
+/* ---------- Rows: news, supervision, background ---------- */
+.row {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  column-gap: var(--gap);
+  padding: 0.95rem 0 1rem;
+  border-top: var(--line) solid var(--rule);
+}
+.row:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.row-date {
+  grid-column: 1 / 3;
+  padding-top: 0.05rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.row-main {
+  grid-column: 3 / 9;
+}
+.row-main > p {
+  max-width: 38em;
+}
+.row-wide .row-who {
+  grid-column: 1 / 4;
+}
+.row-wide .row-main {
+  grid-column: 4 / 9;
+}
+.row-name {
+  font-weight: 700;
+}
+.row-meta {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.row-main .row-meta + p {
+  margin-top: 0.35rem;
+}
+.row-who .status {
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.row-main .row-text {
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.row-main .row-text:first-child {
+  margin-top: 0;
+}
+/* "Show more" under a shortened list. */
+.more {
+  margin-top: 0.9rem;
+  font-size: 0.9375rem;
+}
+/* Supervision groups: a status heading, then rows or a compact list. */
+.sup-group + .sup-group {
+  margin-top: 2.25rem;
+}
+.sup-group .sub-label .status {
+  color: var(--ink);
+  font-size: 1rem;
+}
+.starting li {
+  padding: 0.45rem 0;
+  border-top: var(--line) solid var(--rule);
+}
+.starting li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.starting .row-meta {
+  display: inline;
+}
+.row-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+}
+.row-links .paper-links {
+  margin-top: 0.35rem;
+}
+
+/* ---------- Publications ---------- */
+.filters {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+.filter {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.filter legend {
+  margin-bottom: 0.3rem;
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.filter-option {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.26rem 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  text-align: left;
+  cursor: pointer;
+}
+.filter-option .mark {
+  align-self: center;
+  visibility: hidden;
+}
+.filter-option.is-on {
+  font-weight: 700;
+}
+.filter-option.is-on .mark {
+  visibility: visible;
+}
+.filter-option:disabled {
+  color: var(--muted);
+  opacity: 0.55;
+  cursor: default;
+}
+.filter-option:disabled:hover .filter-name {
+  text-decoration: none;
+}
+.filter-option:hover .filter-name {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+.filter-option .num {
+  margin-left: auto;
+  color: var(--muted);
+  font-weight: 400;
+}
+.pub-status {
+  margin-bottom: 1.5rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.empty {
+  max-width: 34em;
+  padding: 1rem 0;
+}
+.year-group + .year-group {
+  margin-top: 2.75rem;
+}
+.year {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding-bottom: 0.5rem;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.year .num {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.pub {
+  padding: 0.8rem 0 0.85rem;
+  border-top: var(--line) solid var(--rule);
+  scroll-margin-top: 6rem;
+}
+.pub-title {
+  max-width: 40em;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+.pub-authors {
+  max-width: 46em;
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.pub-authors .me {
+  color: var(--accent);
+  font-weight: 700;
+}
+.equal-note {
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+/* Venue, track and award on the left, links after them on the same line;
+   they wrap below on narrow screens. */
+.pub-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1.5rem;
+  max-width: 52em;
+  margin-top: 0.1rem;
+}
+.pub-venue {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  text-wrap: pretty;
+}
+.pub-venue strong,
+.pub-kind {
+  color: var(--ink);
+}
+.pub-award {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-left: 0.9rem;
+  color: var(--ink);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.pub-note {
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.pub-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.1rem;
+  font-size: 0.9375rem;
+}
+/* Links and buttons in the entry get at least a 24px tap height. */
+.pub-links a,
+.pub-links .text-button {
+  display: inline-block;
+  padding: 0.28rem 0;
+}
+.pub.is-flash {
+  animation: flash 2.6s var(--ease);
+}
+
+/* If the browser blocks the clipboard, the BibTeX appears for copying by hand. */
+.bib-fallback {
+  display: block;
+  flex-basis: 100%;
+  margin-top: 0.4rem;
+}
+.bib-fallback-note {
+  display: block;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.bib-fallback textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.6rem 0.7rem;
+  border: var(--line) solid var(--rule);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+/* "Start here": the papers to read first, above the year groups. */
+.selected {
+  margin-bottom: 2.5rem;
+}
+/* Selected papers: a row of figures from the papers, each over its title
+   and venue. Square corners and a hairline frame, like plates in a report. */
+.selected-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem var(--gap);
+}
+.selected-list a {
+  display: block;
+  font-weight: 700;
+  line-height: 1.35;
+  text-decoration: none;
+  text-wrap: pretty;
+}
+.selected-list img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  margin-bottom: 0.6rem;
+  border: var(--line) solid var(--rule);
+  background: #ffffff;
+}
+.selected-title {
+  text-decoration: underline;
+  text-decoration-thickness: var(--line);
+  text-underline-offset: 0.22em;
+}
+.selected-list a:hover .selected-title {
+  text-decoration-thickness: calc(var(--line) + 1px);
+}
+.selected-meta {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+@media (max-width: 1099px) {
+  .selected-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+:root[data-theme='dark'] .selected-list img {
+  filter: brightness(0.88);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .selected-list img {
+    filter: brightness(0.88);
+  }
+}
+
+/* Phone: the filters fold into one disclosure. */
+.filter-details summary {
+  padding: 0.4rem 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+.filter-details[open] summary {
+  margin-bottom: 0.4rem;
+}
+@keyframes flash {
+  0%,
+  35% {
+    background: var(--accent-tint);
+    outline: 0.75rem solid var(--accent-tint);
+  }
+  100% {
+    background: transparent;
+    outline: 0.75rem solid transparent;
+  }
+}
+
+/* ---------- Service (end of Background) ---------- */
+.service {
+  margin-top: 2.75rem;
+}
+.service-list > div {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  column-gap: var(--gap);
+  align-items: baseline;
+  padding: 0.5rem 0;
+  border-top: var(--line) solid var(--rule);
+}
+.service-list > div:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.service-list dt {
+  grid-column: 1 / 3;
+  font-weight: 700;
+}
+.service-list dd {
+  grid-column: 3 / 9;
+  max-width: 38em;
+  text-wrap: pretty;
+}
+.service-recognition {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  margin-top: 1rem;
+  font-weight: 700;
+  text-wrap: pretty;
+}
+.service-recognition .mark {
+  flex: none;
+  transform: translateY(0.05em);
+}
+
+/* ---------- Contact (the close) ---------- */
+.contact {
+  margin-bottom: clamp(3rem, 7vw, 6rem);
+}
+.emails > div {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  column-gap: var(--gap);
+  align-items: baseline;
+  padding: 0.8rem 0;
+  border-top: var(--line) solid var(--rule);
+}
+.emails > div:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.emails dt {
+  grid-column: 1 / 4;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.emails dd {
+  grid-column: 4 / 9;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+}
+.emails dd a {
+  font-size: 1.25rem;
+  font-weight: 700;
+  overflow-wrap: break-word;
+}
+.emails .text-button {
+  font-size: 0.9375rem;
+}
+/* Ways to work together, above the addresses: running text, not a link. */
+.emails .collab dd {
+  display: block;
+  max-width: 38em;
+  text-wrap: pretty;
+}
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  margin-top: 1.75rem;
+}
+.colophon-note {
+  margin-top: 2rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+/* The monogram signs off the page in the Contact margin, like a mark at the
+   foot of a printed report. */
+.close-mark {
+  display: block;
+  width: min(100%, 12rem);
+  height: auto;
+  margin-top: 2rem;
+  color: var(--ink);
+}
+
+/* ---------- What this page learned (the demo at the end of Contact) ---------- */
+.peek {
+  max-width: 46em;
+  margin-top: 2.5rem;
+  padding-top: 1.1rem;
+  border-top: 2px solid var(--ink);
+}
+.peek-prompt {
+  max-width: 38em;
+  font-size: 1.0625rem;
+  text-wrap: pretty;
+}
+.peek-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 1.4rem;
+  margin-top: 0.6rem;
+  font-size: 0.9375rem;
+}
+.peek-actions .text-button {
+  padding: 0.28rem 0;
+}
+.peek-note {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.peek.is-open > * + * {
+  margin-top: 0.75rem;
+}
+.peek.is-open > p {
+  max-width: 38em;
+  text-wrap: pretty;
+}
+/* Time per section: a hairline track with a green bar, the time on the right. */
+.peek-bars {
+  display: grid;
+  gap: 0.35rem;
+  max-width: 36em;
+  font-size: 0.9375rem;
+}
+.peek-bars li {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr) 4.75rem;
+  align-items: center;
+  gap: 0.9rem;
+}
+.peek-bar {
+  height: 0.55rem;
+  background: linear-gradient(var(--rule), var(--rule)) center / 100% var(--line) no-repeat;
+}
+.peek-bar span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+.peek-bar-time {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+/* The visitor's path, drawn over the page like the scanpath figure: numbered
+   circles sized by how long they paused, joined in order. The one authored
+   moment of motion on the page, and only when motion is welcome. */
+.scanpath {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 15;
+  overflow: visible;
+  pointer-events: none;
+}
+.scanpath-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-opacity: 0.6;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.scanpath-fix circle {
+  fill: var(--bg);
+  fill-opacity: 0.88;
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.scanpath-fix text {
+  fill: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scanpath-line {
+    animation: scan-draw 2.4s var(--ease) both;
+  }
+  .scanpath-fix {
+    animation: scan-in 0.4s var(--ease) both;
+    animation-delay: calc(var(--i) * 25ms);
+  }
+}
+@keyframes scan-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes scan-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- Text rhythm ---------- */
+/* No one-word last lines in running text, and even two-line headings. */
+.setting-body > p:first-child,
+.row-main > p,
+.section-intro,
+.other-list p,
+.pub-note,
+.choice-hint {
+  text-wrap: pretty;
+}
+.setting-head h3,
+.other-list h4,
+.sub-label,
+.row-name,
+.year {
+  text-wrap: balance;
+}
+
+/* ---------- Small controls ---------- */
+.colophon-links a {
+  display: inline-block;
+  padding: 0.1rem 0;
+}
+.colophon-mail .copy-email {
+  margin-left: 0.5rem;
+  font-size: 0.8125rem;
+}
+.reading-saved {
+  margin-top: -0.4rem;
+}
+
+/* ---------- Images in dark mode ---------- */
+/* The figure is black line art on white: invert it so it reads as light
+   lines on the dark page. The portrait is dimmed a little so the white wall
+   behind it is not the brightest thing on the page. */
+:root[data-theme='dark'] .hero-figure img {
+  filter: invert(0.9) hue-rotate(180deg);
+}
+:root[data-theme='dark'] .colophon-photo img {
+  filter: brightness(0.9);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .hero-figure img {
+    filter: invert(0.9) hue-rotate(180deg);
+  }
+  :root:not([data-theme]) .colophon-photo img {
+    filter: brightness(0.9);
+  }
+}
+/* High contrast: the figure's grey text and thin lines get darker (or, on
+   black, fully inverted and brighter). */
+:root[data-contrast='high'] .hero-figure img {
+  filter: contrast(1.4);
+}
+:root[data-theme='dark'][data-contrast='high'] .hero-figure img {
+  filter: invert(1) hue-rotate(180deg) contrast(1.4);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme])[data-contrast='high'] .hero-figure img {
+    filter: invert(1) hue-rotate(180deg) contrast(1.4);
+  }
+}
+
+/* ---------- Reading guide (formerly "easy read") ---------- */
+.er {
+  font-weight: 800;
+}
+html.easy-read body {
+  letter-spacing: 0.035em;
+  word-spacing: 0.14em;
+}
+html.easy-read :is(p, li, dd) {
+  line-height: 1.85;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1439px) {
+  .index-cv-note {
+    display: none;
+  }
+}
+
+/* Two-row running head: the name and Reading options on the first row, the
+   index wrapping on the second. Used on narrow windows and whenever the
+   visitor has chosen a larger text size, at any width. */
+@media (max-width: 1319px) {
+  .head-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-top: 0.5rem;
+  }
+  .head-name {
+    grid-column: 1;
+    grid-row: 1;
+    white-space: normal;
+  }
+  .head-tools {
+    display: contents;
+  }
+  .reading {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .index {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    overflow: visible;
+  }
+  .index ul {
+    flex-wrap: wrap;
+    column-gap: 1.25rem;
+    row-gap: 0;
+  }
+  .index-cv-note {
+    display: inline;
+  }
+}
+:root[data-text='large'] .head-inner,
+:root[data-text='larger'] .head-inner {
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding-top: 0.5rem;
+}
+:root[data-text='large'] .head-name,
+:root[data-text='larger'] .head-name {
+  grid-column: 1;
+  grid-row: 1;
+  white-space: normal;
+}
+:root[data-text='large'] .head-tools,
+:root[data-text='larger'] .head-tools {
+  display: contents;
+}
+:root[data-text='large'] .reading,
+:root[data-text='larger'] .reading {
+  grid-column: 2;
+  grid-row: 1;
+}
+:root[data-text='large'] .index,
+:root[data-text='larger'] .index {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  overflow: visible;
+}
+:root[data-text='large'] .index ul,
+:root[data-text='larger'] .index ul {
+  flex-wrap: wrap;
+  column-gap: 1.25rem;
+  row-gap: 0;
+}
+:root[data-text='large'] .index-cv-note,
+:root[data-text='larger'] .index-cv-note {
+  display: inline;
+}
+
+@media (max-width: 899px) {
+  .hero,
+  .sec {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero-name,
+  .colophon,
+  .hero-text,
+  .sec-index,
+  .sec-body {
+    grid-column: 1 / -1;
+  }
+  /* On one column: the name, then the photo beside the role, then the
+     research question and intro, and only then interests, addresses and
+     links. The colophon's parts join the hero grid directly. */
+  .hero {
+    grid-template-columns: min(7.5rem, 30vw) minmax(0, 1fr);
+    column-gap: 1.1rem;
+  }
+  .hero-name {
+    grid-row: 1;
+  }
+  .colophon,
+  .colophon-text {
+    display: contents;
+  }
+  .colophon-photo {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+  }
+  .colophon-id {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: center;
+  }
+  .hero-text {
+    grid-row: 3;
+    margin-top: 1.75rem;
+  }
+  .colophon-more {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    margin-top: 2.25rem;
+    padding-top: 1.1rem;
+    border-top: var(--line) solid var(--rule);
+  }
+  .sec-index {
+    margin-bottom: 1.25rem;
+  }
+  .close-mark {
+    width: 8rem;
+    margin-top: 1.25rem;
+  }
+  .setting,
+  .row,
+  .emails > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .setting-head,
+  .setting-body,
+  .row-date,
+  .row-main,
+  .row-wide .row-who,
+  .row-wide .row-main,
+  .emails dt,
+  .emails dd {
+    grid-column: 1 / -1;
+  }
+  .setting-body {
+    margin-top: 0.7rem;
+  }
+  .row-date {
+    margin-bottom: 0.15rem;
+  }
+  .row-wide .row-main {
+    margin-top: 0.35rem;
+  }
+  .other-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .peek-bars li {
+    grid-template-columns: 8.5rem minmax(0, 1fr) 4.25rem;
+    gap: 0.6rem;
+  }
+  .service-list > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .service-list dt,
+  .service-list dd {
+    grid-column: 1 / -1;
+  }
+  .filter ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.1rem 1.1rem;
+  }
+  .filter-option {
+    width: auto;
+  }
+  .filter-option .num {
+    margin-left: 0.15rem;
+  }
+}
+
+/* On a phone at a larger text size, the photo sits above the colophon text so
+   the text keeps a readable line length. */
+@media (max-width: 599px) {
+  :root[data-text='large'] .colophon,
+  :root[data-text='larger'] .colophon {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :root[data-text='large'] .colophon-photo,
+  :root[data-text='larger'] .colophon-photo {
+    max-width: 11rem;
+  }
+  /* At a larger text size the full name no longer fits beside "Reading
+     options", so the header keeps only the monogram; the name stays in the
+     link for screen readers, and the large name sits right below. */
+  :root[data-text='large'] .head-name span,
+  :root[data-text='larger'] .head-name span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+/* Phones: a slim sticky header (monogram, name, Reading options) keeps the
+   reading aids in reach; the section links sit in their own row below it. */
+@media (max-width: 759px) {
+  .head .index {
+    display: none;
+  }
+  .head-inner {
+    min-height: 3.5rem;
+    padding-top: 0;
+  }
+  .index-mobile {
+    display: block;
+    padding: 0.25rem var(--pad) 0.5rem;
+    border-bottom: var(--line) solid var(--rule);
+  }
+  .index-mobile .index ul {
+    flex-wrap: wrap;
+    column-gap: 1.25rem;
+    row-gap: 0;
+  }
+  html {
+    scroll-padding-top: 4.5rem;
+  }
+  .pub {
+    scroll-margin-top: 4.5rem;
+  }
+  .reader-bar {
+    right: 0.75rem;
+    left: 0.75rem;
+    justify-content: center;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .index-marker {
+    transition: none;
+  }
+}
+
+@media print {
+  .head,
+  .skip,
+  .peek,
+  .scanpath,
+  .reader-bar,
+  .filters,
+  .pub-links {
+    display: none;
+  }
+  .sec-index {
+    position: static;
+  }
+}
