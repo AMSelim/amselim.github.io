@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useState } from 'react'
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { R } from '../lib/settings.jsx'
 import { t, topicName, asset, IS_AR } from '../i18n.js'
 
@@ -17,6 +17,9 @@ const TYPE_ONE = {
 export function revealPub(key) {
   window.dispatchEvent(new CustomEvent('reveal-pub', { detail: key }))
 }
+
+// useLayoutEffect in the browser, useEffect when pre-rendering.
+const useIsoLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect
 
 const focusSoon = (selector) =>
   requestAnimationFrame(() =>
@@ -106,6 +109,9 @@ function Authors({ authors }) {
   )
 }
 
+// Interface words inside an English entry on the Arabic page.
+const AR_TEXT = IS_AR ? { lang: 'ar', dir: 'rtl' } : {}
+
 // Copy BibTeX. If the browser blocks the clipboard, the BibTeX is shown so it
 // can be selected and copied by hand.
 function CopyBib({ raw, title }) {
@@ -121,7 +127,9 @@ function CopyBib({ raw, title }) {
   }
   return (
     <>
-      <button type="button" className="text-button" onClick={copy} aria-label={t.copyBibAria(title)}>
+      {/* The entry reads left to right; on the Arabic page the button's own
+          words read right to left, so "انسخ" comes before "BibTeX". */}
+      <button type="button" className="text-button" onClick={copy} aria-label={t.copyBibAria(title)} {...AR_TEXT}>
         {state === 'copied' ? t.bibCopied : t.copyBib}
       </button>
       <span className="visually-hidden" aria-live="polite">
@@ -133,7 +141,7 @@ function CopyBib({ raw, title }) {
       </span>
       {state === 'failed' && (
         <span className="bib-fallback">
-          <span className="bib-fallback-note">
+          <span className="bib-fallback-note" {...AR_TEXT}>
             {t.bibBlocked}{' '}
             <button type="button" className="text-button" onClick={() => setState('idle')}>
               {t.hide}
@@ -147,6 +155,25 @@ function CopyBib({ raw, title }) {
 }
 
 const kindOf = (p) => p.track || TYPE_ONE[p.category] || p.category
+
+// Within a year, the main papers come first: full papers and journal
+// articles, then short papers, late-breaking work, workshop papers, demos,
+// preprints and the rest.
+const TRACK_RANK = [
+  'Full paper',
+  'Journal article',
+  'Short paper',
+  'Late-breaking work',
+  'Workshop paper',
+  'Demo',
+  'Preprint',
+  'Dataset',
+  'Software',
+]
+export function trackRank(p) {
+  const i = TRACK_RANK.indexOf(kindOf(p))
+  return i === -1 ? TRACK_RANK.length : i
+}
 
 function PubEntry({ p }) {
   const links = p.links || {}
@@ -178,9 +205,9 @@ function PubEntry({ p }) {
         <p className="pub-links">
           {links.doi && <a href={links.doi}>DOI</a>}
           {links.arxiv && <a href={links.arxiv}>arXiv</a>}
-          {links.url && <a href={links.url}>{t.page}</a>}
+          {links.url && <a href={links.url} {...AR_TEXT}>{t.page}</a>}
           {links.pdf && <a href={links.pdf}>PDF</a>}
-          {links.code && <a href={links.code}>{t.code}</a>}
+          {links.code && <a href={links.code} {...AR_TEXT}>{t.code}</a>}
           <CopyBib raw={p.raw} title={p.title} />
         </p>
       </div>
@@ -307,6 +334,29 @@ export function PublicationList({ pubs, shown, total, topic, type, setTopic, set
     else groups.push({ year: p.year, items: [p] })
   }
   const filtered = topic !== 'all' || type !== 'all'
+
+  // After a filter change, keep the visitor's place: the filters stay where
+  // they are, and if the start of the results has moved out of view (the
+  // Selected papers row folds away above it), bring it back just below the
+  // running head. The section opts out of the browser's scroll anchoring,
+  // which otherwise moved the page by the height of that row.
+  const firstRender = useRef(true)
+  useIsoLayoutEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false
+      return
+    }
+    const start = document.querySelector('#publications .selected, #publications .pub-status')
+    if (!start) return
+    const head = document.querySelector('.head')
+    const headBottom =
+      head && getComputedStyle(head).position === 'sticky' ? head.getBoundingClientRect().bottom : 0
+    const top = start.getBoundingClientRect().top
+    if (top < headBottom + 8 || top > window.innerHeight - 96) {
+      window.scrollBy({ top: top - headBottom - 24, behavior: 'instant' })
+    }
+  }, [topic, type])
+
   const clear = () => {
     setTopic('all')
     setType('all')
@@ -318,7 +368,7 @@ export function PublicationList({ pubs, shown, total, topic, type, setTopic, set
     <>
       {!filtered && <Selected pubs={pubs} />}
       <p className="pub-status" aria-live="polite">
-        {filtered ? t.showing(shown.length, total) : t.all(total)}
+        {filtered ? t.showing(shown.length, total) : <R>{t.all(total)}</R>}
         {filtered && (
           <>
             {' · '}

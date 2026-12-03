@@ -76,7 +76,7 @@ export const profile = {
   intro: [
     'So, here is the idea. When you use a computer, you tell it very little, maybe a click or a few typed words, but you show it much more, for example where you look, where you hesitate and what you read twice. Passive interaction runs on these implicit signals. Instead of clicking, typing or even looking at a button on purpose, you simply carry on with your task, and the system infers how you are doing, such as whether you are interested, unsure or overloaded. I mostly use eye tracking for this.',
     'However, people are complex, so these guesses are modest and differ from one person to the next. This is why the systems I build adapt to each person and explain what they inferred in plain language, so that you can correct them. And when they are not sure enough, they simply stay out of your way.',
-    'I do this in the Interactive Machine Learning department at the German Research Center for Artificial Intelligence (DFKI) in Saarbrücken, where I am also doing my PhD with the University of Oldenburg. I started my research with EEG signals, first in my Bachelor’s thesis in biomedical engineering at Cairo University and later in my Master’s thesis in computer science at Saarland University. At DFKI, my focus then moved to eye tracking and passive interaction. Outside research, you will usually find me watching a movie, reading a novel, travelling or out on a long walk.',
+    'I started my research with EEG signals, first in my Bachelor’s thesis in biomedical engineering at Cairo University and later in my Master’s thesis in computer science at Saarland University. At DFKI, my focus then moved to eye tracking and passive interaction. Outside research, you will usually find me watching a movie, reading a novel, travelling or out on a long walk.',
   ],
 
   // Shown at the top of Contact, before the addresses.
@@ -98,6 +98,8 @@ export const profile = {
 //  plans. An optional "figure" (from the paper itself) is shown under the text.
 // ----------------------------------------------------------------------------
 export const research = {
+  // One line before the settings, naming how they are grouped.
+  intro: 'I group my work by who acts on the guess: the computer itself, another person such as a coach, or a robot.',
   settings: [
     {
       title: 'Human-computer interaction',
@@ -238,6 +240,8 @@ export const news = [
 export const supervision = {
   intro:
     'I co-supervise Bachelor’s and Master’s theses, mostly at Saarland University and DFKI, but also with students in Bremen, Oldenburg and Cairo.',
+  // A line after the lists, pointing students to Contact.
+  invite: { text: 'Looking for a Bachelor’s or Master’s thesis?', link: 'Write to me' },
   students: [
     {
       name: 'Arham Ahmed',

@@ -13,14 +13,17 @@ import {
   PublicationFilters,
   PublicationList,
   revealPub,
+  trackRank,
   usePublicationFilters,
 } from './components/Publications.jsx'
 
-// Parse the .bib once, newest first.
+// Parse the .bib once: newest year first, and within a year the main papers
+// first (full papers and journals, then short, late-breaking, workshop, demo,
+// preprint), newest first within each kind.
 const PUBS = parseBibtex(bibText)
   .map((e) => toPublication(e, { highlight: profile.highlightAuthor }))
   .filter((p) => p.title)
-  .sort(byDateDesc)
+  .sort((a, b) => b.year - a.year || trackRank(a) - trackRank(b) || byDateDesc(a, b))
 const PUB_BY_KEY = new Map(PUBS.map((p) => [p.key, p]))
 
 // Set at build time (vite.config.js), so the footer date follows each deploy.
@@ -55,7 +58,8 @@ function MailLink({ e }) {
       aria-label={t.emailAria(e.user, e.domain)}
     >
       {e.user}
-      <span className="mail-break"> </span>[at] {e.domain}
+      <span className="mail-break"> </span>
+      <span className="mail-domain">[at] {e.domain}</span>
     </a>
   )
 }
@@ -252,6 +256,73 @@ function Index({ active }) {
   )
 }
 
+// Phones only: the section links row scrolls away with the page, so the slim
+// sticky head carries a "Sections" button that drops the same links down,
+// with the CV and the language switch.
+function SectionsMenu({ active }) {
+  const [open, setOpen] = useState(false)
+  const wrap = useRef(null)
+  const button = useRef(null)
+  useEffect(() => {
+    if (!open) return undefined
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        setOpen(false)
+        button.current?.focus()
+      }
+    }
+    const onDown = (e) => {
+      if (!wrap.current?.contains(e.target)) setOpen(false)
+    }
+    document.addEventListener('keydown', onKey)
+    document.addEventListener('pointerdown', onDown)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.removeEventListener('pointerdown', onDown)
+    }
+  }, [open])
+  return (
+    <div className="sections" ref={wrap}>
+      <button
+        ref={button}
+        type="button"
+        className="reading-toggle sections-toggle"
+        aria-expanded={open}
+        aria-controls="sections-panel"
+        onClick={() => setOpen((o) => !o)}
+      >
+        {t.sections}
+      </button>
+      <nav id="sections-panel" className="sections-panel" aria-label={t.sections} hidden={!open}>
+        <ul>
+          {NAV.map(([id, label, count]) => (
+            <li key={id}>
+              <a
+                href={`#${id}`}
+                aria-current={active === id ? 'location' : undefined}
+                onClick={() => setOpen(false)}
+              >
+                <span className="mark" aria-hidden="true" />
+                {label}
+                {count != null && <Count n={count} />}
+              </a>
+            </li>
+          ))}
+          <li>
+            <a href={profile.cv} onClick={() => setOpen(false)}>
+              <span className="mark" aria-hidden="true" />
+              {t.cvLink}
+            </a>
+          </li>
+        </ul>
+        <a className="lang-switch" href={OTHER.href} lang={OTHER.lang} hrefLang={OTHER.lang} title={OTHER.title}>
+          {OTHER.label}
+        </a>
+      </nav>
+    </div>
+  )
+}
+
 // ---------------------------------------------------------------------------
 //  Sections
 // ---------------------------------------------------------------------------
@@ -365,7 +436,16 @@ function HeroFigure({ f, className = 'hero-figure' }) {
   const paper = PUB_BY_KEY.get(f.paper)
   return (
     <figure className={className}>
-      <img src={f.src} alt={f.alt} width={f.width} height={f.height} loading="lazy" decoding="async" />
+      {className === 'setting-figure' ? (
+        // Research figures are kept small on the page; the image opens at
+        // full size so its labels can be read (and pinch-zoomed on phones).
+        <a className="figure-open" href={f.src}>
+          <img src={f.src} alt={f.alt} width={f.width} height={f.height} loading="lazy" decoding="async" />
+          <span className="visually-hidden">{t.figureFull}</span>
+        </a>
+      ) : (
+        <img src={f.src} alt={f.alt} width={f.width} height={f.height} loading="lazy" decoding="async" />
+      )}
       <figcaption>
         <R>{f.caption}</R>{' '}
         {paper && (
@@ -390,6 +470,11 @@ const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-')
 function Research() {
   return (
     <Section id="research" label={t.nav.research}>
+      {research.intro && (
+        <p className="section-intro" data-speak>
+          <R>{research.intro}</R>
+        </p>
+      )}
       <ol className="settings">
         {research.settings.map((s) => (
           <li className="setting" key={s.key || s.title} id={`setting-${slug(s.key || s.title)}`}>
@@ -598,6 +683,12 @@ function Supervision() {
             less={t.hideCompleted}
           />
         </div>
+      )}
+
+      {supervision.invite && (
+        <p className="sup-invite" data-speak>
+          <R>{supervision.invite.text}</R> <a href="#contact">{supervision.invite.link}</a>
+        </p>
       )}
     </Section>
   )
@@ -827,6 +918,7 @@ export default function App() {
               <a className="lang-switch" href={OTHER.href} lang={OTHER.lang} hrefLang={OTHER.lang} title={OTHER.title}>
                 {OTHER.label}
               </a>
+              <SectionsMenu active={active} />
               <ReadingOptions settings={settings} update={update} reset={reset} reader={reader} />
             </div>
           </div>

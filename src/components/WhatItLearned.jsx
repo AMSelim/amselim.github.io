@@ -69,7 +69,7 @@ const AR = {
     about: 'المقدمة',
     research: 'الأبحاث',
     news: 'الأخبار',
-    publications: 'المنشورات',
+    publications: 'الأوراق البحثية',
     supervision: 'الإشراف',
     background: 'الخلفية والخدمة العلمية',
     contact: 'التواصل',

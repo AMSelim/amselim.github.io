@@ -1,4 +1,4 @@
 {
-  "prompt": "Origin: gaze heatmap from the appendix (page 25) of the owner's CHI 2026 paper (DOI 10.1145/3772318.3790594, CC BY-NC 4.0), extracted with pdfimages, cropped to 3:2 and resized with Pillow; not generated.",
-  "createdAt": "2026-12-02T07:54:43.579Z"
+  "prompt": "Origin: crop of the two scenarios from the overview figure of the owner's CHI 2026 paper (DOI 10.1145/3772318.3790594, CC BY-NC 4.0), taken from public/figures/disagreement-chi2026.webp, cropped to 3:2 and resized with Pillow; not generated. Replaces the earlier gaze-heatmap crop.",
+  "createdAt": "2026-12-03T18:27:43.965Z"
 }
