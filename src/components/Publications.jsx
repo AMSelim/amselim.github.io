@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useMemo, useState } from 'react'
 import { R } from '../lib/settings.jsx'
+import { t, topicName, asset, IS_AR } from '../i18n.js'
 
 export const TYPE_ORDER = ['Journal', 'Conference', 'Workshop', 'Preprint', 'Dataset', 'Software']
 const TYPE_ONE = {
@@ -8,14 +9,6 @@ const TYPE_ONE = {
   Workshop: 'Workshop paper',
   Preprint: 'Preprint',
   Dataset: 'Dataset',
-  Software: 'Software',
-}
-const TYPE_MANY = {
-  Journal: 'Journal articles',
-  Conference: 'Conference papers',
-  Workshop: 'Workshop papers',
-  Preprint: 'Preprints',
-  Dataset: 'Datasets',
   Software: 'Software',
 }
 
@@ -128,25 +121,25 @@ function CopyBib({ raw, title }) {
   }
   return (
     <>
-      <button type="button" className="text-button" onClick={copy} aria-label={`Copy BibTeX for ${title}`}>
-        {state === 'copied' ? 'BibTeX copied' : 'Copy BibTeX'}
+      <button type="button" className="text-button" onClick={copy} aria-label={t.copyBibAria(title)}>
+        {state === 'copied' ? t.bibCopied : t.copyBib}
       </button>
       <span className="visually-hidden" aria-live="polite">
         {state === 'copied'
-          ? 'BibTeX copied to the clipboard.'
+          ? t.bibCopiedSpoken
           : state === 'failed'
-            ? 'Your browser blocked copying. The BibTeX is shown below the links so you can select it.'
+            ? t.bibBlockedSpoken
             : ''}
       </span>
       {state === 'failed' && (
         <span className="bib-fallback">
           <span className="bib-fallback-note">
-            Copying was blocked by your browser, so here it is to select by hand.{' '}
+            {t.bibBlocked}{' '}
             <button type="button" className="text-button" onClick={() => setState('idle')}>
-              Hide
+              {t.hide}
             </button>
           </span>
-          <textarea readOnly value={raw} rows={Math.min(12, raw.split('\n').length + 1)} aria-label={`BibTeX for ${title}`} onFocus={(e) => e.target.select()} />
+          <textarea readOnly value={raw} rows={Math.min(12, raw.split('\n').length + 1)} aria-label={t.bibFor(title)} onFocus={(e) => e.target.select()} />
         </span>
       )}
     </>
@@ -159,7 +152,9 @@ function PubEntry({ p }) {
   const links = p.links || {}
   const spoken = `${p.title}. ${p.authors.map((a) => a.text).join(', ')}. ${equalNames(p.authors)} ${p.short || p.venue}, ${p.year}, ${kindOf(p)}.${p.award ? ` ${p.award}.` : ''}`
   return (
-    <li className="pub" id={`pub-${p.key}`} data-speak data-speak-text={spoken}>
+    // Papers are listed in English on both pages, so on the Arabic page each
+    // entry reads left to right.
+    <li className="pub" id={`pub-${p.key}`} lang="en" dir={IS_AR ? 'ltr' : undefined} data-speak data-speak-text={spoken}>
       <h4 className="pub-title">
         <R>{p.title}</R>
       </h4>
@@ -183,9 +178,9 @@ function PubEntry({ p }) {
         <p className="pub-links">
           {links.doi && <a href={links.doi}>DOI</a>}
           {links.arxiv && <a href={links.arxiv}>arXiv</a>}
-          {links.url && <a href={links.url}>Page</a>}
+          {links.url && <a href={links.url}>{t.page}</a>}
           {links.pdf && <a href={links.pdf}>PDF</a>}
-          {links.code && <a href={links.code}>Code</a>}
+          {links.code && <a href={links.code}>{t.code}</a>}
           <CopyBib raw={p.raw} title={p.title} />
         </p>
       </div>
@@ -204,28 +199,28 @@ export function PublicationFilters({ pubs, topic, type, setTopic, setType }) {
   const byTopic = pubs.filter((p) => topic === 'all' || p.topics.includes(topic))
   const topicCounts = countBy(byType, (p) => p.topics)
   const typeCounts = countBy(byTopic, (p) => [p.category])
-  const types = TYPE_ORDER.filter((t) => pubs.some((p) => p.category === t))
+  const types = TYPE_ORDER.filter((x) => pubs.some((p) => p.category === x))
   return (
     <div className="filters" data-speak-skip>
       <FilterGroup
-        legend="Topic"
-        allLabel="All topics"
+        legend={t.topic}
+        allLabel={t.allTopics}
         options={order}
         counts={topicCounts}
         total={byType.length}
         active={topic}
         onSelect={setTopic}
-        labelFor={(t) => t}
+        labelFor={(x) => topicName(x)}
       />
       <FilterGroup
-        legend="Type"
-        allLabel="All types"
+        legend={t.type}
+        allLabel={t.allTypes}
         options={types}
         counts={typeCounts}
         total={byTopic.length}
         active={type}
         onSelect={setType}
-        labelFor={(t) => TYPE_MANY[t] || t}
+        labelFor={(x) => t.typeMany[x] || x}
       />
     </div>
   )
@@ -279,10 +274,10 @@ function Selected({ pubs }) {
   if (!picks.length) return null
   return (
     <div className="selected">
-      <h3 className="sub-label">Selected papers</h3>
+      <h3 className="sub-label">{t.selected}</h3>
       <ol className="selected-list">
         {picks.map((p) => (
-          <li key={p.key}>
+          <li key={p.key} lang="en" dir={IS_AR ? 'ltr' : undefined}>
             <a
               href={`#pub-${p.key}`}
               onClick={(e) => {
@@ -290,7 +285,7 @@ function Selected({ pubs }) {
                 revealPub(p.key)
               }}
             >
-              {p.thumb && <img src={p.thumb} alt="" width="900" height="600" loading="lazy" decoding="async" />}
+              {p.thumb && <img src={asset(p.thumb)} alt="" width="900" height="600" loading="lazy" decoding="async" />}
               <span className="selected-title">{p.title}</span>
             </a>
             <span className="selected-meta">
@@ -323,24 +318,24 @@ export function PublicationList({ pubs, shown, total, topic, type, setTopic, set
     <>
       {!filtered && <Selected pubs={pubs} />}
       <p className="pub-status" aria-live="polite">
-        {filtered ? `Showing ${shown.length} of ${total}` : `All ${total} publications, newest first`}
+        {filtered ? t.showing(shown.length, total) : t.all(total)}
         {filtered && (
           <>
             {' · '}
             <button type="button" className="text-button" onClick={clear}>
-              Clear filters
+              {t.clear}
             </button>
           </>
         )}
       </p>
       {shown.length === 0 ? (
-        <p className="empty">No publications match both filters. Choose another topic or type, or clear the filters.</p>
+        <p className="empty">{t.empty}</p>
       ) : (
         groups.map((g) => (
           <div className="year-group" key={g.year}>
             <h3 className="year">
               {g.year}
-              <Count n={g.items.length} unit={g.items.length === 1 ? 'paper' : 'papers'} />
+              <Count n={g.items.length} unit={t.yearCount(g.items.length)} />
             </h3>
             <ol className="pub-list">
               {g.items.map((p) => (

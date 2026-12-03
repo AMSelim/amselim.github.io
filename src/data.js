@@ -372,6 +372,7 @@ export const background = [
 //  sent. Delete this block to hide the demo.
 // ----------------------------------------------------------------------------
 export const peek = {
+  title: 'A small experiment',
   prompt:
     'Before you go, one more thing. While you were reading, this page quietly noted where you paused, much like the systems I build. Want to see what it learned about you?',
   button: 'Show me what it learned',

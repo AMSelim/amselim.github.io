@@ -3,19 +3,28 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Abdulrahman M. Selim</title>
+    <title>Abdulrahman M. Selim | Human-Centred AI Researcher at DFKI</title>
     <meta
       name="description"
-      content="Abdulrahman M. Selim, researcher in the Interactive Machine Learning department at DFKI and PhD candidate at the University of Oldenburg, working on human-centred AI: passive interaction, explainable AI and multimodal machine learning."
+      content="Abdulrahman M. Selim is a researcher at DFKI and a PhD candidate at the University of Oldenburg, working on human-centred AI, passive interaction and eye tracking."
     />
     <meta name="author" content="Abdulrahman M. Selim" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta property="og:type" content="profile" />
-    <meta property="og:title" content="Abdulrahman M. Selim" />
+    <meta property="og:site_name" content="Abdulrahman M. Selim" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:locale:alternate" content="ar_EG" />
+    <meta property="profile:first_name" content="Abdulrahman" />
+    <meta property="profile:last_name" content="Selim" />
+    <meta property="og:title" content="Abdulrahman M. Selim | Human-Centred AI Researcher at DFKI" />
     <meta
       property="og:description"
       content="Researcher at DFKI working on human-centred AI, explainable AI, passive interaction and eye tracking."
     />
     <link rel="canonical" href="https://amselim.com/" />
+    <link rel="alternate" hreflang="en" href="https://amselim.com/" />
+    <link rel="alternate" hreflang="ar-EG" href="https://amselim.com/ar/" />
+    <link rel="alternate" hreflang="x-default" href="https://amselim.com/" />
     <meta property="og:url" content="https://amselim.com/" />
     <!-- Link previews need an absolute URL for the image. -->
     <meta property="og:image" content="https://amselim.com/og-image.png" />
@@ -27,41 +36,94 @@
     <meta name="theme-color" content="#0f1113" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-    <!-- Structured data so search engines can connect this page with the
-         same person's profiles. No email address, on purpose. -->
+    <!-- Structured data (schema.org) so search engines connect this page with
+         the same person's profiles. No email address, on purpose. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Abdulrahman M. Selim",
-        "alternateName": "Abdulrahman Mohamed Selim",
-        "url": "https://amselim.com/",
-        "image": "https://amselim.com/portrait-960.webp",
-        "jobTitle": "Researcher",
-        "worksFor": {
-          "@type": "ResearchOrganization",
-          "name": "German Research Center for Artificial Intelligence (DFKI)",
-          "department": { "@type": "Organization", "name": "Interactive Machine Learning" }
-        },
-        "affiliation": { "@type": "CollegeOrUniversity", "name": "University of Oldenburg" },
-        "alumniOf": [
-          { "@type": "CollegeOrUniversity", "name": "Saarland University" },
-          { "@type": "CollegeOrUniversity", "name": "Cairo University" }
-        ],
-        "knowsAbout": [
-          "Human-centred AI",
-          "Explainable AI",
-          "Passive interaction",
-          "Eye tracking",
-          "Multimodal machine learning",
-          "Human-computer interaction"
-        ],
-        "sameAs": [
-          "https://scholar.google.com/citations?user=h03o9OEAAAAJ",
-          "https://orcid.org/0000-0002-4984-6686",
-          "https://github.com/AMSelim",
-          "https://www.linkedin.com/in/abdulrahmanselim/",
-          "https://www.researchgate.net/profile/Abdulrahman-Mohamed-Selim-3"
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://amselim.com/#website",
+            "url": "https://amselim.com/",
+            "name": "Abdulrahman M. Selim",
+            "inLanguage": [
+              "en-GB",
+              "ar-EG"
+            ],
+            "publisher": {
+              "@id": "https://amselim.com/#person"
+            }
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://amselim.com/#profile",
+            "url": "https://amselim.com/",
+            "name": "Abdulrahman M. Selim",
+            "inLanguage": "en-GB",
+            "isPartOf": {
+              "@id": "https://amselim.com/#website"
+            },
+            "mainEntity": {
+              "@id": "https://amselim.com/#person"
+            }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://amselim.com/#person",
+            "name": "Abdulrahman M. Selim",
+            "alternateName": [
+              "Abdulrahman Mohamed Selim",
+              "Abdulrahman Selim",
+              "عبد الرحمن محمد سليم"
+            ],
+            "givenName": "Abdulrahman",
+            "familyName": "Selim",
+            "url": "https://amselim.com/",
+            "image": "https://amselim.com/portrait-960.webp",
+            "description": "Researcher at the German Research Center for Artificial Intelligence (DFKI) and PhD candidate at the University of Oldenburg, working on human-centred AI, passive interaction and eye tracking.",
+            "jobTitle": "Researcher",
+            "worksFor": {
+              "@type": "ResearchOrganization",
+              "name": "German Research Center for Artificial Intelligence (DFKI)",
+              "url": "https://www.dfki.de/",
+              "department": {
+                "@type": "Organization",
+                "name": "Interactive Machine Learning"
+              }
+            },
+            "affiliation": {
+              "@type": "CollegeOrUniversity",
+              "name": "University of Oldenburg"
+            },
+            "alumniOf": [
+              {
+                "@type": "CollegeOrUniversity",
+                "name": "Saarland University"
+              },
+              {
+                "@type": "CollegeOrUniversity",
+                "name": "Cairo University"
+              }
+            ],
+            "knowsAbout": [
+              "Human-centred AI",
+              "Human-AI interaction",
+              "Passive interaction",
+              "Eye tracking",
+              "Interactive machine learning",
+              "Explainable AI",
+              "Multimodal machine learning",
+              "AI in sports and healthcare"
+            ],
+            "sameAs": [
+              "https://scholar.google.com/citations?user=h03o9OEAAAAJ",
+              "https://orcid.org/0000-0002-4984-6686",
+              "https://github.com/AMSelim",
+              "https://www.linkedin.com/in/abdulrahmanselim/",
+              "https://www.researchgate.net/profile/Abdulrahman-Mohamed-Selim-3"
+            ]
+          }
         ]
       }
     </script>

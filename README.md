@@ -10,6 +10,8 @@ aids for visitors who need them.
 | What | Where |
 | --- | --- |
 | Intro, research interests, research settings, news items, supervision, service, background, emails, links | `src/data.js` |
+| Arabic (Egyptian) version of the same text | `src/data.ar.js` (only the words; each translation is matched to its English entry, and anything not translated shows in English) |
+| Interface words (buttons, labels) in both languages | `src/i18n.js` |
 | Publications | `src/publications.bib` |
 | Photo | `public/portrait-480.jpg`, `public/portrait-480.webp`, `public/portrait-960.webp` (on a whitened background; the older `profile-*` files are the untouched crops) |
 | CV | `public/cv.pdf` |
@@ -61,3 +63,20 @@ npm run preview  # preview the production build
 
 `.gitignore` keeps the CV source zip (it contains a phone number) and the
 `Files/` folder out of the repository.
+
+## Two languages
+
+The English page is `index.html`; the Egyptian Arabic page is `ar/index.html`
+(served at `/ar/`). Both run the same code; the page's `lang` picks the words.
+When you change something in `src/data.js`, change its Arabic in
+`src/data.ar.js` too. Paper titles, thesis titles and names stay in English on
+both pages.
+
+## Search engines
+
+`npm run build` builds the site, then pre-renders both pages
+(`scripts/prerender.mjs`), so the published HTML already contains all the text
+(research, papers, contact) for search engines and link previews. Each page
+has its own title, description, canonical link, language alternates
+(`hreflang`) and schema.org data (`WebSite`, `ProfilePage`, `Person`) in
+`index.html` and `ar/index.html`. `public/sitemap.xml` lists both pages.

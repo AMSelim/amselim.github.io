@@ -7,8 +7,17 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 
 const RATES = { slower: 0.8, normal: 1, faster: 1.25 }
 
-function pickVoice() {
+// A voice for the block's language: Egyptian Arabic first on the Arabic page,
+// British English for English text (paper titles stay English there too).
+function pickVoice(lang = 'en') {
   const voices = window.speechSynthesis?.getVoices() || []
+  if (lang.startsWith('ar')) {
+    return (
+      voices.find((v) => v.lang === 'ar-EG') ||
+      voices.find((v) => v.lang?.startsWith('ar')) ||
+      null
+    )
+  }
   return (
     voices.find((v) => v.lang === 'en-GB' && v.localService) ||
     voices.find((v) => v.lang === 'en-GB') ||
@@ -75,9 +84,10 @@ export function useReadAloud(rate = 'normal') {
     }
     mark(el)
     const u = new SpeechSynthesisUtterance(text)
-    const voice = pickVoice()
+    const lang = el.closest('[lang]')?.getAttribute('lang') || 'en'
+    const voice = pickVoice(lang)
     if (voice) u.voice = voice
-    u.lang = voice?.lang || 'en-GB'
+    u.lang = voice?.lang || (lang.startsWith('ar') ? 'ar-EG' : 'en-GB')
     u.rate = RATES[rateRef.current] || 1
     u.onend = () => {
       // A stop clears the queue; only continue a reading still in progress.

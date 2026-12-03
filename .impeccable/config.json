@@ -29,6 +29,11 @@
         ],
         "createdAt": "2026-11-27T07:48:06.961Z",
         "reason": "Claude: same mock, lowercase form of the font name"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "ibm plex sans arabic",
+        "createdAt": "2026-12-03T08:01:26.036Z"
       }
     ]
   }

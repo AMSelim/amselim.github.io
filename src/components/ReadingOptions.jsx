@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
+import { t as T, IS_AR } from '../i18n.js'
 
 // A small panel of reading aids: theme, text size, contrast, the reading
 // guide, and read-aloud. It is a disclosure (not a modal): the page stays
@@ -84,67 +85,71 @@ export function ReadingOptions({ settings, update, reset, reader }) {
         aria-controls={panelId}
         onClick={() => setOpen((v) => !v)}
       >
-        Reading options
+        {T.reading.button}
       </button>
-      <div className="reading-panel" id={panelId} hidden={!open} role="group" aria-label="Reading options">
+      <div className="reading-panel" id={panelId} hidden={!open} role="group" aria-label={T.reading.button}>
         <Choice
-          legend="Theme"
+          legend={T.reading.theme}
           name="theme"
           value={settings.theme}
           onChange={(v) => update({ theme: v })}
           options={[
-            ['system', 'System'],
-            ['light', 'Light'],
-            ['dark', 'Dark'],
+            ['system', T.reading.system],
+            ['light', T.reading.light],
+            ['dark', T.reading.dark],
           ]}
         />
         <Choice
-          legend="Text size"
+          legend={T.reading.textSize}
           name="text"
           value={settings.text}
           onChange={(v) => update({ text: v })}
           options={[
-            ['standard', 'Standard'],
-            ['large', 'Large'],
-            ['larger', 'Larger'],
+            ['standard', T.reading.standard],
+            ['large', T.reading.large],
+            ['larger', T.reading.larger],
           ]}
         />
         <Choice
-          legend="Contrast"
+          legend={T.reading.contrast}
           name="contrast"
           value={settings.contrast}
           onChange={(v) => update({ contrast: v })}
           options={[
-            ['standard', 'Standard'],
-            ['high', 'High'],
+            ['standard', T.reading.standard],
+            ['high', T.reading.high],
           ]}
-          hint="High contrast makes all text black (white in dark mode) and a little heavier, with thicker lines and underlines."
+          hint={T.reading.contrastHint}
         />
-        <Choice
-          legend="Reading guide"
-          name="easyRead"
-          value={settings.easyRead ? 'on' : 'off'}
-          onChange={(v) => update({ easyRead: v === 'on' })}
-          options={[
-            ['off', 'Off'],
-            ['on', 'On'],
-          ]}
-          hint="Bolds the start of each word and adds space between letters, words and lines."
-        />
+        {/* The reading guide bolds the start of each word, which does not
+            work in joined Arabic script, so the Arabic page leaves it out. */}
+        {!IS_AR && (
+          <Choice
+            legend={T.reading.guide}
+            name="easyRead"
+            value={settings.easyRead ? 'on' : 'off'}
+            onChange={(v) => update({ easyRead: v === 'on' })}
+            options={[
+              ['off', T.reading.off],
+              ['on', T.reading.on],
+            ]}
+            hint={T.reading.guideHint}
+          />
+        )}
 
         <fieldset className="choice">
-          <legend>Read aloud</legend>
+          <legend>{T.reading.readAloud}</legend>
           {reader.supported ? (
             <>
               <div className="choice-actions">
                 {reader.status === 'idle' ? (
                   <button type="button" className="action" onClick={startReading}>
-                    Start reading
+                    {T.reading.start}
                   </button>
                 ) : (
                   <>
                     <button type="button" className="action reader-toggle" onClick={reader.toggle}>
-                      {reader.status === 'speaking' ? 'Pause' : 'Resume'}
+                      {reader.status === 'speaking' ? T.reading.pause : T.reading.resume}
                     </button>
                     <button
                       type="button"
@@ -154,35 +159,35 @@ export function ReadingOptions({ settings, update, reset, reader }) {
                         focusSoon('.reading-panel .choice-actions .action')
                       }}
                     >
-                      Stop
+                      {T.reading.stop}
                     </button>
                   </>
                 )}
               </div>
               <p className="choice-hint">
-                Starts with the text on your screen and carries on down the page, using your browser’s voice.
+                {T.reading.readHint}
               </p>
               <Choice
-                legend="Speed"
+                legend={T.reading.speed}
                 name="rate"
                 value={settings.rate}
                 onChange={(v) => update({ rate: v })}
                 options={[
-                  ['slower', 'Slower'],
-                  ['normal', 'Normal'],
-                  ['faster', 'Faster'],
+                  ['slower', T.reading.slower],
+                  ['normal', T.reading.normal],
+                  ['faster', T.reading.faster],
                 ]}
               />
             </>
           ) : (
-            <p className="choice-hint">This browser has no speech synthesis, so read-aloud is not available here.</p>
+            <p className="choice-hint">{T.reading.noSpeech}</p>
           )}
         </fieldset>
 
-        <p className="choice-hint reading-saved">Your choices are saved in this browser for your next visit.</p>
+        <p className="choice-hint reading-saved">{T.reading.saved}</p>
         <div className="reading-foot">
           <button type="button" className="text-button" onClick={reset}>
-            Reset to defaults
+            {T.reading.reset}
           </button>
           <button
             type="button"
@@ -192,7 +197,7 @@ export function ReadingOptions({ settings, update, reset, reader }) {
               button.current?.focus()
             }}
           >
-            Close
+            {T.reading.close}
           </button>
         </div>
       </div>
@@ -206,13 +211,13 @@ export function ReadingOptions({ settings, update, reset, reader }) {
 export function ReaderBar({ reader }) {
   if (reader.status === 'idle') return null
   return (
-    <div className="reader-bar" role="region" aria-label="Read aloud controls">
+    <div className="reader-bar" role="region" aria-label={T.reading.barLabel}>
       <span className="reader-state" aria-live="polite">
         <span className="mark" aria-hidden="true" />
-        {reader.status === 'speaking' ? 'Reading aloud' : 'Paused'}
+        {reader.status === 'speaking' ? T.reading.speaking : T.reading.paused}
       </span>
       <button type="button" className="action reader-toggle" onClick={reader.toggle}>
-        {reader.status === 'speaking' ? 'Pause' : 'Resume'}
+        {reader.status === 'speaking' ? T.reading.pause : T.reading.resume}
       </button>
       <button
         type="button"
@@ -222,7 +227,7 @@ export function ReaderBar({ reader }) {
           focusSoon('.reading-toggle')
         }}
       >
-        Stop
+        {T.reading.stop}
       </button>
     </div>
   )

@@ -1,5 +1,6 @@
 node_modules
 dist
+dist-ssr
 .DS_Store
 *.local
 .vscode
@@ -19,3 +20,9 @@ CV/
 # Local tool state
 .claude/settings.local.json
 .impeccable/hook.cache.json
+
+# DNS import file for Cloudflare (kept local)
+cloudflare-dns-import.txt
+
+# Arabic review notes (kept local)
+arabic-review.md

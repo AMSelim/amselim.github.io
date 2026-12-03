@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { profile, research, news, supervision, service, background, peek } from './data.js'
+import { profile, research, news, supervision, service, background, peek } from './content.js'
+import { t, IS_AR, OTHER, statusName } from './i18n.js'
 import { parseBibtex, toPublication, byDateDesc } from './bibtex.js'
 import bibText from './publications.bib?raw'
 import { EasyReadContext, R, useReadingSettings } from './lib/settings.jsx'
@@ -23,9 +24,10 @@ const PUBS = parseBibtex(bibText)
 const PUB_BY_KEY = new Map(PUBS.map((p) => [p.key, p]))
 
 // Set at build time (vite.config.js), so the footer date follows each deploy.
-const UPDATED = new Date(__BUILD_DATE__).toLocaleDateString('en-GB', {
+const UPDATED = new Date(__BUILD_DATE__).toLocaleDateString(IS_AR ? 'ar-EG' : 'en-GB', {
   month: 'long',
   year: 'numeric',
+  numberingSystem: 'latn',
 })
 
 // ---------------------------------------------------------------------------
@@ -50,7 +52,7 @@ function MailLink({ e }) {
         ev.preventDefault()
         window.location.href = `mailto:${assemble(e)}`
       }}
-      aria-label={`Email ${e.user} at ${e.domain}`}
+      aria-label={t.emailAria(e.user, e.domain)}
     >
       {e.user} [at] <wbr />
       {e.domain}
@@ -59,12 +61,12 @@ function MailLink({ e }) {
 }
 
 const NAV = [
-  ['research', 'Research'],
-  news?.length && ['news', 'News'],
-  ['publications', 'Publications', PUBS.length],
-  supervision?.students?.length && ['supervision', 'Supervision', supervision.students.length],
-  background?.length && ['background', 'Background'],
-  ['contact', 'Contact'],
+  ['research', t.nav.research],
+  news?.length && ['news', t.nav.news],
+  ['publications', t.nav.publications, PUBS.length],
+  supervision?.students?.length && ['supervision', t.nav.supervision, supervision.students.length],
+  background?.length && ['background', t.nav.background],
+  ['contact', t.nav.contact],
 ].filter(Boolean)
 
 // A count with a spoken separator: screen readers say "Publications, 28"
@@ -78,7 +80,7 @@ const Count = ({ n }) => (
 
 // True below the single-column breakpoint, kept in sync with resizes.
 function useNarrow(query = '(max-width: 899px)') {
-  const [narrow, setNarrow] = useState(() => window.matchMedia(query).matches)
+  const [narrow, setNarrow] = useState(() => typeof window !== 'undefined' && window.matchMedia(query).matches)
   useEffect(() => {
     const mq = window.matchMedia(query)
     const on = () => setNarrow(mq.matches)
@@ -103,7 +105,7 @@ const shortTitle = (p) => {
   return `${cut.slice(0, cut.lastIndexOf(' ')).trim()}…`
 }
 
-function PaperLinks({ keys, label = 'Papers' }) {
+function PaperLinks({ keys, label = t.papers }) {
   const papers = (keys || []).map((k) => PUB_BY_KEY.get(k)).filter(Boolean)
   if (!papers.length) return null
   const venueCount = new Map()
@@ -158,17 +160,16 @@ function PinIcon() {
   )
 }
 
-function Status({ children }) {
-  // Filled: finished. Half: under way. Outline: planned.
-  const kind = /complete/i.test(children)
-    ? 'done'
-    : /built|underway|ongoing/i.test(children)
-      ? 'half'
-      : 'open'
+// Filled: finished. Half: under way. Outline: planned. The kind comes from
+// the English status word; the label shown is in the page's language.
+function Status({ children, kind }) {
+  const k =
+    kind ||
+    (/complete/i.test(children) ? 'done' : /built|underway|ongoing/i.test(children) ? 'half' : 'open')
   return (
-    <span className={`status status-${kind}`}>
+    <span className={`status status-${k}`}>
       <span className="mark" aria-hidden="true" />
-      {children}
+      {kind ? children : statusName(children)}
     </span>
   )
 }
@@ -195,16 +196,20 @@ function useScrollSpy(ids) {
   return active
 }
 
+// useLayoutEffect in the browser, useEffect when pre-rendering (no layout there).
+const useIsoLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect
+
 function Index({ active }) {
   const list = useRef(null)
   const [marker, setMarker] = useState(null)
 
-  useLayoutEffect(() => {
+  useIsoLayoutEffect(() => {
     const place = () => {
       const link = list.current?.querySelector(`[data-id="${active}"]`)
       if (!link) return setMarker(null)
       // Sit just under the label's text, aligned with its first letter.
-      setMarker({ x: link.offsetLeft, y: link.offsetTop + link.offsetHeight })
+      const x = IS_AR ? link.offsetLeft + link.offsetWidth - 8 : link.offsetLeft
+      setMarker({ x, y: link.offsetTop + link.offsetHeight })
     }
     place()
     const ro = new ResizeObserver(place)
@@ -213,7 +218,7 @@ function Index({ active }) {
   }, [active])
 
   return (
-    <nav className="index" aria-label="Sections">
+    <nav className="index" aria-label={t.sections}>
       <ul ref={list}>
         {NAV.map(([id, label, count]) => (
           <li key={id}>
@@ -230,7 +235,7 @@ function Index({ active }) {
         ))}
         <li>
           <a href={profile.cv} className="index-cv">
-            CV <span className="index-cv-note">(PDF)</span>
+            {t.cv} <span className="index-cv-note">{t.cvNote}</span>
           </a>
         </li>
         <li
@@ -255,9 +260,9 @@ function Hero() {
     <header className="hero" id="about">
       {/* The monogram closes the name like a signature. */}
       <h1 className="hero-name" data-speak data-speak-text={profile.name}>
-        <span>Abdulrahman</span>{' '}
+        <span>{(profile.nameLines || ['Abdulrahman'])[0]}</span>{' '}
         <span className="hero-name-last">
-          M. Selim
+          {(profile.nameLines || [null, 'M. Selim'])[1]}
           <Monogram className="hero-mark" />
         </span>
       </h1>
@@ -270,9 +275,9 @@ function Hero() {
         {/* Two parts: who (beside the photo on phones, before the intro) and
             more (interests, addresses, links; after the intro on phones). */}
         <div className="colophon-text">
-          <div className="colophon-id">
+          <div className="colophon-id" lang={IS_AR ? 'en' : undefined} dir={IS_AR ? 'ltr' : undefined}>
             <p>
-              <strong>Researcher</strong>
+              <strong>{t.researcher}</strong>
               <br />
               {profile.unit}
               <br />
@@ -284,7 +289,7 @@ function Hero() {
               </span>
             </p>
             <p>
-              <strong>PhD candidate</strong>
+              <strong>{t.phd}</strong>
               <br />
               {profile.doctorate}
             </p>
@@ -303,7 +308,7 @@ function Hero() {
               </li>
             ))}
             <li>
-              <a href={profile.cv}>CV (PDF)</a>
+              <a href={profile.cv}>{t.cvLink}</a>
             </li>
           </ul>
           </div>
@@ -312,13 +317,13 @@ function Hero() {
 
       <div className="hero-text">
         {profile.interests?.length > 0 && (
-          <p className="interests" data-speak data-speak-text={`Research interests: ${profile.interests.join(', ')}.`}>
-            <span className="interests-label">Research interests</span>
+          <p className="interests" data-speak data-speak-text={t.interestsSpoken(profile.interests)}>
+            <span className="interests-label">{t.interests}</span>
             {/* Each dot stays with the term before it, so no line starts
                 with a dot; lines break only at the space after it. */}
             {profile.interests.map((t, i) => (
               <Fragment key={t}>
-                <span className="interest">
+                <span className="interest" lang={IS_AR ? 'en' : undefined}>
                   {t}
                   {i < profile.interests.length - 1 && (
                     <>
@@ -332,6 +337,11 @@ function Hero() {
                 {i < profile.interests.length - 1 && ' '}
               </Fragment>
             ))}
+          </p>
+        )}
+        {profile.langNote && (
+          <p className="lang-note" data-speak>
+            <R>{profile.langNote}</R>
           </p>
         )}
         <p className="lead" data-speak>
@@ -357,7 +367,7 @@ function HeroFigure({ f, className = 'hero-figure' }) {
     <figure className={className}>
       <img src={f.src} alt={f.alt} width={f.width} height={f.height} loading="lazy" decoding="async" />
       <figcaption>
-        {f.caption}{' '}
+        <R>{f.caption}</R>{' '}
         {paper && (
           <a
             href={`#pub-${paper.key}`}
@@ -369,7 +379,7 @@ function HeroFigure({ f, className = 'hero-figure' }) {
             {f.linkText || paper.short}
           </a>
         )}
-        {f.captionEnd || ''}
+        <R>{f.captionEnd || ''}</R>
       </figcaption>
     </figure>
   )
@@ -379,12 +389,12 @@ const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-')
 
 function Research() {
   return (
-    <Section id="research" label="Research">
+    <Section id="research" label={t.nav.research}>
       <ol className="settings">
         {research.settings.map((s) => (
-          <li className="setting" key={s.title} id={`setting-${slug(s.title)}`}>
-            <div className="setting-head" data-speak data-speak-text={`${s.title}. ${s.actor}. ${s.status}.`}>
-              <h3>{s.title}</h3>
+          <li className="setting" key={s.key || s.title} id={`setting-${slug(s.key || s.title)}`}>
+            <div className="setting-head" data-speak data-speak-text={`${s.title}. ${s.actor}. ${statusName(s.status)}.`}>
+              <h3 lang={IS_AR ? 'en' : undefined}>{s.title}</h3>
               <p className="setting-actor">{s.actor}</p>
               <Status>{s.status}</Status>
             </div>
@@ -402,12 +412,12 @@ function Research() {
       {research.other?.length > 0 && (
         <div className="other">
           <h3 className="sub-label" data-speak>
-            Explainable AI and further work
+            {t.furtherWork}
           </h3>
           <ul className="other-list">
             {research.other.map((o) => (
               <li key={o.title}>
-                <h4 data-speak>{o.title}</h4>
+                <h4 lang={IS_AR ? 'en' : undefined} data-speak>{o.title}</h4>
                 <p data-speak>
                   <R>{o.text}</R>
                 </p>
@@ -429,13 +439,13 @@ function News() {
   const shown = moreOpen ? news : news.slice(0, NEWS_SHOWN)
   const hidden = news.length - NEWS_SHOWN
   return (
-    <Section id="news" label="News">
+    <Section id="news" label={t.nav.news}>
       <ol className="rows" id="news-list">
         {shown.map((n, i) => (
           <li className="row" key={i}>
             {n.upcoming ? (
               <p className="row-date">
-                <Status>{`From ${n.date}`}</Status>
+                <Status kind="open">{t.from(n.date)}</Status>
               </p>
             ) : (
               <p className="row-date num">{n.date}</p>
@@ -446,10 +456,10 @@ function News() {
               </p>
               {(n.papers?.length > 0 || n.href) && (
                 <div className="row-links">
-                  <PaperLinks keys={n.papers} label={n.papers?.length > 1 ? 'Papers' : 'Paper'} />
+                  <PaperLinks keys={n.papers} label={n.papers?.length > 1 ? t.papers : t.paper} />
                   {n.href && (
                     <p className="paper-links" data-speak-skip>
-                      <a href={n.href}>DFKI news post</a>
+                      <a href={n.href}>{t.newsPost}</a>
                     </p>
                   )}
                 </div>
@@ -463,7 +473,7 @@ function News() {
           open={moreOpen}
           onClick={() => setMoreOpen((o) => !o)}
           controls="news-list"
-          more={`Show ${hidden} earlier ${hidden === 1 ? 'item' : 'items'}`}
+          more={t.showEarlier(hidden)}
         />
       )}
     </Section>
@@ -472,7 +482,7 @@ function News() {
 
 // A text button that shows or hides the rest of a list. It sits under the
 // list, so after opening, the new items appear right above it.
-function MoreButton({ open, onClick, controls, more, less = 'Show fewer' }) {
+function MoreButton({ open, onClick, controls, more, less = t.showFewer }) {
   return (
     <p className="more">
       <button type="button" className="text-button" aria-expanded={open} aria-controls={controls} onClick={onClick}>
@@ -487,7 +497,7 @@ function Publications() {
   return (
     <Section
       id="publications"
-      label="Publications"
+      label={t.nav.publications}
       count={PUBS.length}
       aside={<FilterPanel f={f} />}
     >
@@ -507,7 +517,7 @@ function StudentRow({ s }) {
       </div>
       <div className="row-main">
         {s.topic && (
-          <p className="row-topic" data-speak>
+          <p className="row-topic" lang="en" data-speak>
             <R>{s.topic}</R>
           </p>
         )}
@@ -516,7 +526,7 @@ function StudentRow({ s }) {
             <R>{s.text}</R>
           </p>
         )}
-        <PaperLinks keys={s.papers} label="Led to" />
+        <PaperLinks keys={s.papers} label={t.ledTo} />
       </div>
     </li>
   )
@@ -531,7 +541,7 @@ function Supervision() {
   const starting = supervision.students.filter((s) => s.status && !s.topic)
   const done = supervision.students.filter((s) => !s.status)
   return (
-    <Section id="supervision" label="Supervision" count={supervision.students.length}>
+    <Section id="supervision" label={t.nav.supervision} count={supervision.students.length}>
       <p className="section-intro" data-speak>
         <R>{supervision.intro}</R>
       </p>
@@ -539,7 +549,7 @@ function Supervision() {
       {running.length > 0 && (
         <div className="sup-group">
           <h3 className="sub-label" data-speak>
-            <Status>Ongoing</Status>
+            <Status kind="half">{t.ongoing}</Status>
           </h3>
           <ol className="rows">
             {running.map((s) => (
@@ -552,7 +562,7 @@ function Supervision() {
       {starting.length > 0 && (
         <div className="sup-group">
           <h3 className="sub-label" data-speak>
-            <Status>Starting, topics still being defined</Status>
+            <Status kind="open">{t.starting}</Status>
           </h3>
           <ul className="starting">
             {starting.map((s) => (
@@ -571,7 +581,7 @@ function Supervision() {
       {done.length > 0 && (
         <div className="sup-group">
           <h3 className="sub-label" data-speak>
-            <Status>{`Completed (${done.length})`}</Status>
+            <Status kind="done">{t.completed(done.length)}</Status>
           </h3>
           {showDone && (
             <ol className="rows" id="sup-done">
@@ -584,8 +594,8 @@ function Supervision() {
             open={showDone}
             onClick={() => setShowDone((o) => !o)}
             controls="sup-done"
-            more={`Show the ${done.length} completed theses`}
-            less="Hide completed theses"
+            more={t.showCompleted(done.length)}
+            less={t.hideCompleted}
           />
         </div>
       )}
@@ -596,16 +606,18 @@ function Supervision() {
 function Background() {
   if (!background?.length) return null
   return (
-    <Section id="background" label="Background and service">
+    <Section id="background" label={t.backgroundAndService}>
       <ol className="rows">
         {background.map((b) => (
           <li className="row" key={b.title}>
             <p className="row-date num">{b.years}</p>
             <div className="row-main">
-              <p className="row-name" data-speak data-speak-text={`${b.years}. ${b.title}, ${b.place}.`}>
+              <p className="row-name" lang={IS_AR ? 'en' : undefined} data-speak data-speak-text={`${b.title}, ${b.place}.`}>
                 {b.title}
               </p>
-              <p className="row-meta">{b.place}</p>
+              <p className="row-meta" lang={IS_AR ? 'en' : undefined}>
+                {b.place}
+              </p>
               {b.text && (
                 <p data-speak>
                   <R>{b.text}</R>
@@ -629,9 +641,9 @@ function Background() {
       {service?.venues?.length > 0 && (
         <div className="service">
           <h3 className="sub-label" data-speak>
-            Service
+            {t.service}
           </h3>
-          <dl className="service-list">
+          <dl className="service-list" lang={IS_AR ? 'en' : undefined} dir={IS_AR ? 'ltr' : undefined}>
             {service.venues.map((v) => (
               <div key={v.venue} data-speak data-speak-text={`${v.venue}. ${v.text}.`}>
                 <dt>{v.venue}</dt>
@@ -640,7 +652,7 @@ function Background() {
             ))}
           </dl>
           {service.recognition && (
-            <p className="service-recognition" data-speak>
+            <p className="service-recognition" lang={IS_AR ? 'en' : undefined} dir={IS_AR ? 'ltr' : undefined} data-speak>
               <span className="mark" aria-hidden="true" />
               {service.recognition}
             </p>
@@ -658,7 +670,7 @@ function CopyEmail({ e }) {
       <button
         type="button"
         className="text-button copy-email"
-        aria-label={`Copy the ${e.label.toLowerCase()} address`}
+        aria-label={t.copyAria(e.label)}
         onClick={async () => {
           try {
             await navigator.clipboard.writeText(assemble(e))
@@ -669,10 +681,10 @@ function CopyEmail({ e }) {
           setTimeout(() => setState('idle'), 3000)
         }}
       >
-        {state === 'done' ? 'Copied' : state === 'failed' ? 'Copy blocked by your browser' : 'Copy'}
+        {state === 'done' ? t.copied : state === 'failed' ? t.copyBlocked : t.copy}
       </button>
       <span className="visually-hidden" aria-live="polite">
-        {state === 'done' ? 'Address copied.' : state === 'failed' ? `Copying was blocked. The address is ${e.user} at ${e.domain}.` : ''}
+        {state === 'done' ? t.addressCopied : state === 'failed' ? t.copyBlockedSpoken(e.user, e.domain) : ''}
       </span>
     </>
   )
@@ -688,8 +700,8 @@ function FilterPanel({ f }) {
   return (
     <details className="filter-details">
       <summary>
-        Filter by topic or type
-        {on && <span className="num"> (on)</span>}
+        {t.filterBy}
+        {on && <span className="num"> ({t.reading.on.toLowerCase()})</span>}
       </summary>
       {filters}
     </details>
@@ -701,9 +713,9 @@ function Contact() {
     <footer className="sec contact" id="contact" aria-labelledby="contact-label">
       <div className="sec-index">
         <h2 className="sec-label" id="contact-label" data-speak>
-          Contact
+          {t.nav.contact}
         </h2>
-        <Monogram className="close-mark" title="AMS monogram of Abdulrahman M. Selim" />
+        <Monogram className="close-mark" title={t.monogram} />
       </div>
       <div className="sec-body">
         <dl className="emails">
@@ -731,12 +743,12 @@ function Contact() {
             </li>
           ))}
           <li>
-            <a href={profile.cv}>CV (PDF)</a>
+            <a href={profile.cv}>{t.cvLink}</a>
           </li>
         </ul>
         {peek && <WhatItLearned copy={peek} pubByKey={PUB_BY_KEY} settings={research.settings} />}
         <p className="colophon-note">
-          {profile.institution}, {profile.city}. Last updated {UPDATED}.
+          <R>{t.footer(profile.institution, profile.city, UPDATED)}</R>
         </p>
       </div>
     </footer>
@@ -756,7 +768,7 @@ export default function App() {
   return (
     <EasyReadContext.Provider value={settings.easyRead}>
       <a className="skip" href="#main">
-        Skip to content
+        {t.skip}
       </a>
       <div className="head">
         <div className="head-inner">
@@ -766,7 +778,12 @@ export default function App() {
           </a>
           <div className="head-tools">
             <Index active={active} />
-            <ReadingOptions settings={settings} update={update} reset={reset} reader={reader} />
+            <div className="head-actions">
+              <a className="lang-switch" href={OTHER.href} lang={OTHER.lang} hrefLang={OTHER.lang} title={OTHER.title}>
+                {OTHER.label}
+              </a>
+              <ReadingOptions settings={settings} update={update} reset={reset} reader={reader} />
+            </div>
           </div>
         </div>
       </div>
@@ -774,6 +791,9 @@ export default function App() {
           in their own row below it and scroll away with the page. */}
       <div className="index-mobile">
         <Index active={active} />
+        <a className="lang-switch" href={OTHER.href} lang={OTHER.lang} hrefLang={OTHER.lang} title={OTHER.title}>
+          {OTHER.label}
+        </a>
       </div>
       <main id="main" className="page" tabIndex={-1}>
         <span id="top" />

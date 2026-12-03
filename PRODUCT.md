@@ -64,6 +64,10 @@ Taken from his own talk scripts (CHI 2026, dissertation talk, Aspire pitch) and 
 - Trips documented on the DFKI IML blog: ICMI 2026 Naples (attended), MICCAI 2026 Strasbourg. LinkedIn needs a sign-in and was not read.
 - No other news items, talks or press exist beyond these and the CV; do not invent any.
 
+## Arabic version
+
+An Egyptian Arabic (colloquial) version lives at `/ar/`, at his request, for Egyptian students, family and Cairo collaborators. It translates the personal parts (intro, research, news, supervision, background and service, contact, the demo and the interface) and keeps publications, thesis titles and personal names in English. He reviews every Arabic text before it is published; nothing in Arabic goes live unreviewed. Tone: friendly Egyptian, like talking to the reader, never jokey.
+
 ## Passive-interaction demo
 
 At his request the page ends with "What this page learned about you": it notes where the visitor pauses (mouse or screen centre), which sections and papers hold them, and on request shows a summary, a guess at why they came and their path drawn as a scanpath. Rules: everything stays in the browser (no storage, no network, no analytics); the guess is always labelled "just for fun" with a disclaimer that it is a rule of thumb and not one of his research models (his request, so a wrong guess never reflects on his work); it states how sure it is and stays quiet when unsure.

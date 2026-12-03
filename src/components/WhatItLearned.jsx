@@ -1,66 +1,143 @@
-import { Fragment, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { readAttention, resetAttention } from '../lib/attention.js'
+import { placeFixation, readAttention, resetAttention } from '../lib/attention.js'
 import { revealPub } from './Publications.jsx'
+import { IS_AR, topicName } from '../i18n.js'
+import { R } from '../lib/settings.jsx'
 
 // "What this page learned about you": a summary of where the visitor paused,
 // which sections and papers held them, and a guess at why they came, with
 // their path drawn over the page as a scanpath. The guess says how sure it
 // is and stays quiet when it is not sure enough, as a passive system should.
+// Sentences are built per language, since Arabic word order differs.
 
-const SECTION_NAMES = {
-  about: 'the introduction',
-  research: 'Research',
-  news: 'News',
-  publications: 'Publications',
-  supervision: 'Supervision',
-  background: 'Background and service',
-  contact: 'Contact',
+const EN = {
+  sections: {
+    about: 'the introduction',
+    research: 'Research',
+    news: 'News',
+    publications: 'Publications',
+    supervision: 'Supervision',
+    background: 'Background and service',
+    contact: 'Contact',
+  },
+  persona: {
+    publications: 'someone who came for the papers, probably a researcher',
+    research: 'someone curious about what I actually work on',
+    supervision: 'a student looking for a thesis, perhaps',
+    about: 'someone getting a first impression of me',
+    background: 'someone checking my background, maybe for a committee or a collaboration',
+    news: 'someone catching up on what is new',
+  },
+  fmt: (ms) => {
+    const s = Math.round(ms / 1000)
+    if (s < 60) return `${s} s`
+    return `${Math.floor(s / 60)} min ${s % 60} s`
+  },
+  and: (items) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`),
+  barName: (name) => name.replace(/^the /, 'The '),
+  heading: 'What this page learned about you',
+  reading: (time, n) => `You have been reading for ${time} and paused ${n} ${n === 1 ? 'time' : 'times'}.`,
+  mouse: 'Your mouse stood in for your eyes.',
+  centre: 'The middle of your screen stood in for your eyes.',
+  most: (a, b) => `Most of your time went to ${a}${b ? `, then ${b}` : ''}.`,
+  barsLabel: 'Time per section',
+  setting: (title) => `In Research, ${title.toLowerCase()} held you longest. `,
+  topics: (list) => `Among the papers, you lingered on ${list}. `,
+  paperBefore: 'The paper that held you longest was ',
+  early:
+    'You have only been here a short while, so I do not know enough to guess yet. Have a look around and ask me again.',
+  unsure:
+    'Your time was spread evenly, so I am not sure enough to guess why you came. I will stay out of your way, which is what a polite system should do.',
+  guessLabel: 'My guess, just for fun:',
+  guess: (persona, section, pct, sure) =>
+    ` you are ${persona}. ${section} took ${pct}% of your time${sure ? ', so I am fairly sure.' : ', so this is only a careful guess.'} If I got it wrong, you have found the hard part of passive interaction, and the reason real systems should let you correct them.`,
+  hidePath: 'Hide your path',
+  showPath: 'Show your path',
+  follow: 'Follow it from the top',
+  again: 'Look again',
+  forget: 'Forget and start over',
 }
 
-const PERSONA = {
-  publications: 'someone who came for the papers, probably a researcher',
-  research: 'someone curious about what I actually work on',
-  supervision: 'a student looking for a thesis, perhaps',
-  about: 'someone getting a first impression of me',
-  background: 'someone checking my background, maybe for a committee or a collaboration',
-  news: 'someone catching up on what is new',
+// Arabic counting: 1 and 2 have their own forms, 3 to 10 take the plural,
+// 11 and up take the singular again.
+const arCount = (n, one, two, few, many) =>
+  n === 1 ? one : n === 2 ? two : n >= 3 && n <= 10 ? `${n} ${few}` : `${n} ${many}`
+
+const AR = {
+  sections: {
+    about: 'المقدمة',
+    research: 'الأبحاث',
+    news: 'الأخبار',
+    publications: 'المنشورات',
+    supervision: 'الإشراف',
+    background: 'الخلفية والخدمة العلمية',
+    contact: 'التواصل',
+  },
+  persona: {
+    publications: 'حد جاي عشان الأوراق، غالباً باحث',
+    research: 'حد فضولي يعرف أنا بشتغل على إيه بالظبط',
+    supervision: 'طالب بيدور على رسالة، يمكن',
+    about: 'حد بياخد فكرة أولى عني',
+    background: 'حد بيراجع خلفيتي، يمكن عشان لجنة أو تعاون',
+    news: 'حد بيتابع إيه الجديد',
+  },
+  fmt: (ms) => {
+    const s = Math.round(ms / 1000)
+    const sec = (n) => arCount(n, 'ثانية', 'ثانيتين', 'ثواني', 'ثانية')
+    if (s < 60) return sec(s)
+    const min = arCount(Math.floor(s / 60), 'دقيقة', 'دقيقتين', 'دقايق', 'دقيقة')
+    return s % 60 ? `${min} و${sec(s % 60)}` : min
+  },
+  and: (items) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join('، ')} و${items.at(-1)}`),
+  barName: (name) => name,
+  heading: 'الصفحة عرفت عنك إيه',
+  reading: (time, n) => `بقالك ${time} بتقرا، ووقفت ${arCount(n, 'مرة واحدة', 'مرتين', 'مرات', 'مرة')}.`,
+  mouse: 'الماوس كان بيلعب دور عينيك.',
+  centre: 'نص الشاشة كان بيلعب دور عينيك.',
+  most: (a, b) => `أغلب وقتك راح على ${a}${b ? `، وبعدها ${b}` : ''}.`,
+  barsLabel: 'الوقت في كل قسم',
+  setting: (title) => `في الأبحاث، أكتر حاجة شدتك كانت ${title}. `,
+  topics: (list) => `ومن الأوراق، وقفت أكتر عند ${list}. `,
+  paperBefore: 'والورقة اللي شدتك أكتر كانت ',
+  early: 'لسه بقالك شوية صغيرين هنا، فمش عارف كفاية عشان أخمن. اتفرج شوية واسألني تاني.',
+  unsure:
+    'وقتك كان متوزع بالتساوي تقريباً، فمش متأكد كفاية أخمن إنت جاي ليه. هسيبك في حالك، وده اللي المفروض أي نظام مؤدب يعمله.',
+  guessLabel: 'تخميني، للتسلية بس:',
+  guess: (persona, section, pct, sure) =>
+    ` إنت ${persona}. ${pct}% من وقتك كان في ${section}، ${sure ? 'فأنا متأكد لحد كبير.' : 'فده مجرد تخمين حذر.'} لو طلعت غلطان، يبقى إنت كده وصلت لأصعب حتة في الـ passive interaction، وده السبب إن الأنظمة الحقيقية لازم تسيبك تصححها.`,
+  hidePath: 'اخفي مسارك',
+  showPath: 'وريني مسارك',
+  follow: 'تابعه من الأول',
+  again: 'بص تاني',
+  forget: 'انسى وابدأ من الأول',
 }
 
-const fmt = (ms) => {
-  const s = Math.round(ms / 1000)
-  if (s < 60) return `${s} s`
-  const m = Math.floor(s / 60)
-  return `${m} min ${s % 60} s`
-}
+const L = IS_AR ? AR : EN
 
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-')
-
-function andList(items) {
-  if (items.length < 2) return items.join('')
-  return `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`
-}
 
 function summarise(snap, pubByKey, settings) {
   const total = snap.activeMs
   const sections = Object.entries(snap.sectionMs)
-    .filter(([id, ms]) => SECTION_NAMES[id] && ms >= 1000)
+    .filter(([id, ms]) => L.sections[id] && ms >= 1000)
     .sort((a, b) => b[1] - a[1])
 
   // Topics of the papers the visitor lingered on, weighted by time.
   const topicMs = new Map()
   for (const [key, ms] of Object.entries(snap.pubMs)) {
-    for (const t of pubByKey.get(key)?.topics || []) topicMs.set(t, (topicMs.get(t) || 0) + ms)
+    for (const x of pubByKey.get(key)?.topics || []) topicMs.set(x, (topicMs.get(x) || 0) + ms)
   }
   const topics = [...topicMs.entries()]
     .filter(([, ms]) => ms >= 1500)
     .sort((a, b) => b[1] - a[1])
     .slice(0, 2)
-    .map(([t]) => t)
+    .map(([x]) => topicName(x))
   const [topPubKey, topPubMs] = Object.entries(snap.pubMs).sort((a, b) => b[1] - a[1])[0] || []
   const topPub = topPubMs >= 2000 ? pubByKey.get(topPubKey) : null
   const [topSetId, topSetMs] = Object.entries(snap.settingMs).sort((a, b) => b[1] - a[1])[0] || []
-  const topSetting = topSetMs >= 2000 ? settings.find((s) => `setting-${slug(s.title)}` === topSetId) : null
+  const topSetting =
+    topSetMs >= 2000 ? settings.find((s) => `setting-${slug(s.key || s.title)}` === topSetId) : null
 
   // The guess ignores Contact, where the visitor is reading this.
   const pool = sections.filter(([id]) => id !== 'contact')
@@ -72,25 +149,62 @@ function summarise(snap, pubByKey, settings) {
     const share = ms / poolMs
     guess = {
       kind: share >= 0.4 ? 'sure' : share >= 0.28 ? 'careful' : 'unsure',
-      persona: PERSONA[id],
-      section: SECTION_NAMES[id],
+      persona: L.persona[id],
+      section: L.sections[id],
       pct: Math.round(share * 100),
     }
   }
   return { total, sections, topics, topPub, topSetting, guess }
 }
 
+// The panel's mark: a tiny scanpath, three pauses joined in order, drawn for
+// this site in the page's green.
+function ScanIcon() {
+  return (
+    <svg className="peek-icon" viewBox="0 0 34 24" aria-hidden="true" focusable="false">
+      <polyline points="5,17 15,6 28,14" />
+      <circle cx="5" cy="17" r="3.4" />
+      <circle cx="15" cy="6" r="2.6" />
+      <circle cx="28" cy="14" r="4.4" />
+    </svg>
+  )
+}
+
+// The path is re-measured from the elements it was recorded on whenever the
+// window is resized or the page reflows (a list opens, fonts load), so the
+// circles stay on the text the visitor paused on.
+function useLayoutTick() {
+  const [, setTick] = useState(0)
+  useEffect(() => {
+    let frame = 0
+    const bump = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => setTick((n) => n + 1))
+    }
+    const ro = new ResizeObserver(bump)
+    ro.observe(document.body)
+    window.addEventListener('resize', bump)
+    return () => {
+      cancelAnimationFrame(frame)
+      ro.disconnect()
+      window.removeEventListener('resize', bump)
+    }
+  }, [])
+}
+
 function Scanpath({ fixations }) {
-  const recent = fixations.slice(-80)
+  useLayoutTick()
+  const recent = fixations.slice(-200)
   if (!recent.length) return null
   const w = document.documentElement.scrollWidth
   const h = document.documentElement.scrollHeight
   const r = (ms) => Math.min(22, 6 + Math.sqrt(ms) * 0.35)
-  const points = recent.map((f) => `${f.x.toFixed(1)},${f.y.toFixed(1)}`).join(' ')
+  const placed = recent.map((f) => ({ ...placeFixation(f), ms: f.ms }))
+  const points = placed.map((f) => `${f.x.toFixed(1)},${f.y.toFixed(1)}`).join(' ')
   return createPortal(
     <svg className="scanpath" width={w} height={h} viewBox={`0 0 ${w} ${h}`} aria-hidden="true" focusable="false">
       <polyline className="scanpath-line" points={points} pathLength="1" />
-      {recent.map((f, i) => (
+      {placed.map((f, i) => (
         <g key={i} className="scanpath-fix" style={{ '--i': i }}>
           <circle cx={f.x} cy={f.y} r={r(f.ms)} />
           <text x={f.x} y={f.y}>
@@ -117,52 +231,53 @@ export function WhatItLearned({ copy, pubByKey, settings }) {
 
   if (!snap) {
     return (
-      <div className="peek">
+      <section className="peek" aria-labelledby="peek-title">
+        <h3 className="peek-title" id="peek-title" data-speak>
+          <ScanIcon />
+          {copy.title}
+        </h3>
         <p className="peek-prompt" data-speak>
-          {copy.prompt}
+          <R>{copy.prompt}</R>
         </p>
         <p className="peek-actions">
-          <button type="button" className="text-button" onClick={look}>
+          <button type="button" className="action" onClick={look}>
             {copy.button}
           </button>
-          <span className="peek-note">{copy.privacy}</span>
+          <span className="peek-note">
+            <R>{copy.privacy}</R>
+          </span>
         </p>
-      </div>
+      </section>
     )
   }
 
   const s = summarise(snap, pubByKey, settings)
   const max = s.sections[0]?.[1] || 1
+  const name = (id) => L.sections[id]
   return (
-    <div className="peek is-open" aria-live="polite">
-      <h3 className="sub-label" data-speak>
-        What this page learned about you
+    <section className="peek is-open" aria-labelledby="peek-title" aria-live="polite">
+      <h3 className="peek-title" id="peek-title" data-speak>
+        <ScanIcon />
+        {L.heading}
       </h3>
       <p className="peek-note" data-speak>
-        {copy.disclaimer}
+        <R>{copy.disclaimer}</R>
       </p>
       <p data-speak>
-        You have been reading for {fmt(s.total)} and paused {snap.fixations.length}{' '}
-        {snap.fixations.length === 1 ? 'time' : 'times'}.{' '}
-        {snap.mouse
-          ? 'Your mouse stood in for your eyes.'
-          : 'The middle of your screen stood in for your eyes.'}
+        <R>{`${L.reading(L.fmt(s.total), snap.fixations.length)} ${snap.mouse ? L.mouse : L.centre}`}</R>
       </p>
 
       {s.sections.length > 0 && (
         <>
-          <p data-speak>
-            Most of your time went to {s.sections[0] && SECTION_NAMES[s.sections[0][0]]}
-            {s.sections[1] ? `, then ${SECTION_NAMES[s.sections[1][0]]}` : ''}.
-          </p>
-          <ol className="peek-bars" aria-label="Time per section">
+          <p data-speak>{L.most(name(s.sections[0][0]), s.sections[1] && name(s.sections[1][0]))}</p>
+          <ol className="peek-bars" aria-label={L.barsLabel}>
             {s.sections.map(([id, ms]) => (
               <li key={id}>
-                <span className="peek-bar-name">{SECTION_NAMES[id].replace(/^the /, 'The ')}</span>
+                <span className="peek-bar-name">{L.barName(name(id))}</span>
                 <span className="peek-bar" aria-hidden="true">
                   <span style={{ width: `${Math.max(2, (ms / max) * 100)}%` }} />
                 </span>
-                <span className="peek-bar-time">{fmt(ms)}</span>
+                <span className="peek-bar-time">{L.fmt(ms)}</span>
               </li>
             ))}
           </ol>
@@ -171,46 +286,36 @@ export function WhatItLearned({ copy, pubByKey, settings }) {
 
       {(s.topSetting || s.topics.length > 0 || s.topPub) && (
         <p data-speak>
-          {s.topSetting && <>In Research, {s.topSetting.title.toLowerCase()} held you longest. </>}
-          {s.topics.length > 0 && <>Among the papers, you lingered on {andList(s.topics)}. </>}
+          {s.topSetting && <R>{L.setting(s.topSetting.title)}</R>}
+          {s.topics.length > 0 && <R>{L.topics(L.and(s.topics))}</R>}
           {s.topPub && (
             <>
-              The paper that held you longest was{' '}
-              <a
-                href={`#pub-${s.topPub.key}`}
-                onClick={(e) => {
-                  e.preventDefault()
-                  revealPub(s.topPub.key)
-                }}
-              >
-                {s.topPub.title.includes(':') ? s.topPub.title.split(':')[0] : s.topPub.title}
-              </a>
-              {s.topPub.short ? ` (${s.topPub.short})` : ''}.
+              {L.paperBefore}
+              <bdi dir="ltr" lang="en">
+                <a
+                  href={`#pub-${s.topPub.key}`}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    revealPub(s.topPub.key)
+                  }}
+                >
+                  {s.topPub.title.includes(':') ? s.topPub.title.split(':')[0] : s.topPub.title}
+                </a>
+                {s.topPub.short ? ` (${s.topPub.short})` : ''}
+              </bdi>
+              .
             </>
           )}
         </p>
       )}
 
       <p className="peek-guess" data-speak>
-        {s.guess.kind === 'early' && (
-          <>
-            You have only been here a short while, so I do not know enough to guess yet. Have a look around and
-            ask me again.
-          </>
-        )}
-        {s.guess.kind === 'unsure' && (
-          <>
-            Your time was spread evenly, so I am not sure enough to guess why you came. I will stay out of your
-            way, which is what a polite system should do.
-          </>
-        )}
+        {s.guess.kind === 'early' && <R>{L.early}</R>}
+        {s.guess.kind === 'unsure' && <R>{L.unsure}</R>}
         {(s.guess.kind === 'sure' || s.guess.kind === 'careful') && (
           <>
-            <strong>My guess, just for fun:</strong> you are {s.guess.persona}.{' '}
-            {s.guess.section} took {s.guess.pct}% of your time
-            {s.guess.kind === 'sure' ? ', so I am fairly sure.' : ', so this is only a careful guess.'} If I got
-            it wrong, you have found the hard part of passive interaction, and the reason real systems should
-            let you correct them.
+            <strong>{L.guessLabel}</strong>
+            <R>{L.guess(s.guess.persona, s.guess.section, s.guess.pct, s.guess.kind === 'sure')}</R>
           </>
         )}
       </p>
@@ -218,23 +323,25 @@ export function WhatItLearned({ copy, pubByKey, settings }) {
       <p className="peek-actions">
         {snap.fixations.length > 0 && (
           <button type="button" className="text-button" onClick={() => setShowPath((v) => !v)}>
-            {showPath ? 'Hide your path' : 'Show your path'}
+            {showPath ? L.hidePath : L.showPath}
           </button>
         )}
         {snap.fixations.length > 0 && showPath && (
           <button type="button" className="text-button" onClick={() => window.scrollTo({ top: 0 })}>
-            Follow it from the top
+            {L.follow}
           </button>
         )}
         <button type="button" className="text-button" onClick={look}>
-          Look again
+          {L.again}
         </button>
         <button type="button" className="text-button" onClick={startOver}>
-          Forget and start over
+          {L.forget}
         </button>
       </p>
-      <p className="peek-note">{copy.privacy}</p>
+      <p className="peek-note">
+        <R>{copy.privacy}</R>
+      </p>
       {showPath && <Scanpath fixations={snap.fixations} />}
-    </div>
+    </section>
   )
 }
