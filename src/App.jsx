@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { profile, research, news, supervision, service, background, peek } from './content.js'
+import { profile, research, news, supervision, service, background, peek, privacy } from './content.js'
 import { t, IS_AR, OTHER, statusName } from './i18n.js'
 import { parseBibtex, toPublication, byDateDesc } from './bibtex.js'
 import bibText from './publications.bib?raw'
@@ -750,6 +750,21 @@ function Contact() {
         <p className="colophon-note">
           <R>{t.footer(profile.institution, profile.city, UPDATED)}</R>
         </p>
+        {privacy && (
+          // A short privacy notice, folded away under one plain line.
+          <details className="privacy" id="privacy">
+            <summary>{privacy.title}</summary>
+            {privacy.paragraphs.map((p, i) => (
+              <p key={i} data-speak>
+                <R>{p}</R>
+              </p>
+            ))}
+            <p>
+              <a href={privacy.link.href}>{privacy.link.label}</a>
+              <span className="privacy-date"> · {privacy.updated}</span>
+            </p>
+          </details>
+        )}
       </div>
     </footer>
   )

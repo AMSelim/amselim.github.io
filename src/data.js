@@ -21,10 +21,8 @@ export const profile = {
 
   // Addresses are stored in two parts and joined in the browser, so the page
   // source never holds a plain address for spam harvesters.
-  emails: [
-    { label: 'Research and thesis supervision', user: 'abdulrahman.mohamed', domain: 'dfki.de' },
-    { label: 'Personal', user: 'abdulrahman.m.selim', domain: 'gmail.com' },
-  ],
+  // One address only (the personal one drew spam).
+  emails: [{ label: 'Email', user: 'abdulrahman.mohamed', domain: 'dfki.de' }],
 
   // On a clean white background (the wall and its corner shadow whitened).
   photo: {
@@ -381,3 +379,24 @@ export const peek = {
     'Just for fun. This is a simple rule of thumb running in your browser, not one of my research models, so please take it with a pinch of salt.',
 }
 
+// ----------------------------------------------------------------------------
+//  PRIVACY: a short notice at the very end of the page (GDPR transparency).
+//  Keep it true: no cookies, no analytics, nothing sent anywhere.
+// ----------------------------------------------------------------------------
+export const privacy = {
+  title: 'Privacy',
+  updated: 'December 2026',
+  paragraphs: [
+    'This is a personal academic page. I do not collect, store or share personal data about you.',
+    'The site is hosted by GitHub Pages (GitHub, Inc., USA). Like any web server, GitHub processes your IP address and basic request details to deliver the page and keep the service secure.',
+    'There are no cookies, analytics or trackers, and no third-party content. Fonts and images come from this site itself.',
+    'If you change the reading options, your choices are saved in your own browser so they apply on your next visit. They never leave your device, and “Reset to defaults” removes them.',
+    'The small experiment at the end of the page runs only in your browser. It notes where your mouse rests and how you scroll, keeps this in memory until you close the tab, and sends nothing to me or anyone else.',
+    'If you email me, I use your message and address only to reply. Under the GDPR you can ask what personal data I hold about you, which in practice means only emails you have sent me.',
+    'Responsible for this site: Abdulrahman M. Selim, Saarbrücken, Germany.',
+  ],
+  link: {
+    label: 'GitHub’s privacy statement',
+    href: 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement',
+  },
+}

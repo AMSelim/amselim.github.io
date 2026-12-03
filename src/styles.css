@@ -1288,6 +1288,37 @@ main:focus {
   color: var(--muted);
   font-size: 0.875rem;
 }
+/* Privacy: one line under the colophon note that opens into a short notice. */
+.privacy {
+  max-width: 46em;
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.privacy summary {
+  display: inline-block;
+  padding: 0.3rem 0;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: var(--line);
+  text-underline-offset: 0.22em;
+  cursor: pointer;
+  list-style: none;
+}
+.privacy summary::-webkit-details-marker {
+  display: none;
+}
+.privacy[open] summary {
+  margin-bottom: 0.4rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.privacy p + p {
+  margin-top: 0.5rem;
+}
+.privacy p {
+  text-wrap: pretty;
+}
 /* The monogram signs off the page in the Contact margin, like a mark at the
    foot of a printed report. */
 .close-mark {

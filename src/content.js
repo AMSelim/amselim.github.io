@@ -13,3 +13,4 @@ export const supervision = c.supervision
 export const service = c.service
 export const background = c.background
 export const peek = c.peek
+export const privacy = c.privacy

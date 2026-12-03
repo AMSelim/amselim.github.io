@@ -30,7 +30,7 @@ Passive interaction: systems that infer a person's state (attention, interest, d
 - Publications are parsed at build time from BibTeX by the dependency-free parser in `src/bibtex.js`; `keywords` become topic filters, `pubtype` overrides the detected type.
 - Features the user explicitly wants kept: topic and type filters on publications, copy-BibTeX per paper, light/dark theme toggle (system default), and the reading guide (formerly "easy read", renamed at the user's request).
 - Features the user asked for: more accessibility support for visually impaired visitors, including read-aloud (voice) and other aids such as larger text and higher contrast.
-- Contact: show both addresses. DFKI (`abdulrahman.mohamed [at] dfki.de`) for research and thesis supervision, personal Gmail (`abdulrahman.m.selim [at] gmail.com`). Contact opens with two short invitations: joint projects and funding proposals (kept general: human-AI interaction, passive interaction and eye tracking, explainable AI, AI in sports) and theses. Never publish the phone number from the CV, and never publish students' email addresses. Never put a whole address with "@" in the page or repository: the site shows "name [at] domain" and assembles the address only on interaction (user request, to keep bots off).
+- Contact: show only the DFKI address (`abdulrahman.mohamed [at] dfki.de`); the personal Gmail was removed on 2026-12-03 because it drew spam, and must not return to the site or the web CV. Contact opens with two short invitations: joint projects and funding proposals (kept general: human-AI interaction, passive interaction and eye tracking, explainable AI, AI in sports) and theses. Never publish the phone number from the CV, and never publish students' email addresses. Never put a whole address with "@" in the page or repository: the site shows "name [at] domain" and assembles the address only on interaction (user request, to keep bots off).
 - Undecided: final GitHub repository name (user/organisation site vs project site).
 
 ## Brand Commitments
@@ -71,6 +71,10 @@ An Egyptian Arabic (colloquial) version lives at `/ar/`, at his request, for Egy
 ## Passive-interaction demo
 
 At his request the page ends with "What this page learned about you": it notes where the visitor pauses (mouse or screen centre), which sections and papers hold them, and on request shows a summary, a guess at why they came and their path drawn as a scanpath. Rules: everything stays in the browser (no storage, no network, no analytics); the guess is always labelled "just for fun" with a disclaimer that it is a rule of thumb and not one of his research models (his request, so a wrong guess never reflects on his work); it states how sure it is and stays quiet when unsure.
+
+## Privacy notice
+
+Both pages end with a short privacy notice (folded under "Privacy" / "الخصوصية"): hosting by GitHub Pages and its server logs, no cookies, analytics, trackers or third-party content, reading options stored in the visitor's browser only on request, the demo running only in the browser and sending nothing, email used only to reply, GDPR access rights. Keep it true whenever the site changes; adding analytics or embeds would require updating it (and possibly consent). No Impressum yet (his decision; a purely personal academic page is usually exempt).
 
 ## Product Principles
 
