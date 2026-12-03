@@ -54,8 +54,8 @@ function MailLink({ e }) {
       }}
       aria-label={t.emailAria(e.user, e.domain)}
     >
-      {e.user} [at] <wbr />
-      {e.domain}
+      {e.user}
+      <span className="mail-break"> </span>[at] {e.domain}
     </a>
   )
 }
@@ -298,7 +298,7 @@ function Hero() {
           {profile.emails.map((e) => (
             <p className="colophon-mail" key={e.domain}>
               <span className="colophon-role">{e.label}</span>
-              <MailLink e={e} /> <CopyEmail e={e} />
+              <Address e={e} compact />
             </p>
           ))}
           <ul className="colophon-links">
@@ -663,14 +663,43 @@ function Background() {
   )
 }
 
-function CopyEmail({ e }) {
+// The address with its copy button. It may wrap only before "[at]", so the
+// button always stays on the line with the domain and never sits alone.
+function Address({ e, compact }) {
+  return (
+    <span className="mail-addr">
+      <MailLink e={e} />
+      <CopyEmail e={e} compact={compact} />
+    </span>
+  )
+}
+
+function CopyIcon({ done }) {
+  return (
+    <svg className="icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+      {done ? (
+        <path d="M3 8.6l3.2 3.2L13 4.6" />
+      ) : (
+        <>
+          <rect x="5.25" y="5.25" width="8.5" height="8.5" rx="1.2" />
+          <path d="M10.75 3.1V3a1 1 0 0 0-1-1H3.25a1 1 0 0 0-1 1v6.5a1 1 0 0 0 1 1h.1" />
+        </>
+      )}
+    </svg>
+  )
+}
+
+// compact: a drawn icon instead of the word, for the narrow hero column.
+function CopyEmail({ e, compact }) {
   const [state, setState] = useState('idle')
+  const label = state === 'done' ? t.copied : state === 'failed' ? t.copyBlocked : t.copy
   return (
     <>
       <button
         type="button"
-        className="text-button copy-email"
+        className={compact ? 'copy-email copy-icon' : 'text-button copy-email'}
         aria-label={t.copyAria(e.label)}
+        title={compact ? label : undefined}
         onClick={async () => {
           try {
             await navigator.clipboard.writeText(assemble(e))
@@ -681,8 +710,9 @@ function CopyEmail({ e }) {
           setTimeout(() => setState('idle'), 3000)
         }}
       >
-        {state === 'done' ? t.copied : state === 'failed' ? t.copyBlocked : t.copy}
+        {compact ? <CopyIcon done={state === 'done'} /> : label}
       </button>
+      {compact && state === 'failed' && <span className="copy-failed">{t.copyBlocked}</span>}
       <span className="visually-hidden" aria-live="polite">
         {state === 'done' ? t.addressCopied : state === 'failed' ? t.copyBlockedSpoken(e.user, e.domain) : ''}
       </span>
@@ -731,7 +761,7 @@ function Contact() {
             <div key={e.domain} data-speak data-speak-text={`${e.label}: ${e.user} at ${e.domain}`}>
               <dt>{e.label}</dt>
               <dd>
-                <MailLink e={e} /> <CopyEmail e={e} />
+                <Address e={e} />
               </dd>
             </div>
           ))}

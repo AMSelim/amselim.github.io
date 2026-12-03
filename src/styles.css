@@ -1501,8 +1501,44 @@ main:focus {
   display: inline-block;
   padding: 0.1rem 0;
 }
-.colophon-mail .copy-email {
+/* Address and copy button: no wrapping, except at the space before "[at]". */
+.mail-addr {
+  white-space: nowrap;
+}
+.mail-addr .mail-break {
+  white-space: normal;
+}
+.mail-addr .copy-email {
   margin-inline-start: 0.5rem;
+}
+/* The hero's copy button: a drawn icon in the link colour, with a hit area of
+   at least 24px that does not push the lines apart. */
+.mail-addr .copy-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.6rem;
+  min-height: 1.6rem;
+  margin-block: -0.4rem;
+  margin-inline-start: 0.2rem;
+  padding: 0;
+  border: 1px solid transparent;
+  background: none;
+  color: var(--accent);
+  vertical-align: middle;
+  cursor: pointer;
+}
+.copy-icon .icon {
+  width: 1.05em;
+  height: 1.05em;
+}
+.copy-icon:hover {
+  border-color: currentColor;
+}
+.copy-failed {
+  display: block;
+  white-space: normal;
+  color: var(--muted);
   font-size: 0.8125rem;
 }
 .reading-saved {

@@ -393,7 +393,7 @@ export const privacy = {
     'If you change the reading options, your choices are saved in your own browser so they apply on your next visit. They never leave your device, and “Reset to defaults” removes them.',
     'The small experiment at the end of the page runs only in your browser. It notes where your mouse rests and how you scroll, keeps this in memory until you close the tab, and sends nothing to me or anyone else.',
     'If you email me, I use your message and address only to reply. Under the GDPR you can ask what personal data I hold about you, which in practice means only emails you have sent me.',
-    'Responsible for this site: Abdulrahman M. Selim, Saarbrücken, Germany.',
+    'Responsible for this site: Abdulrahman M. Selim, Saarbrücken, Germany. You can reach me at the email address on this page.',
   ],
   link: {
     label: 'GitHub’s privacy statement',
