@@ -260,18 +260,6 @@ export const supervision = {
       text: 'The thesis aims to locate the crux, the hardest section of a boulder problem, in multimodal recordings of climbers and to use it for estimating their proficiency.',
     },
     {
-      name: 'Sara Rhannan',
-      level: 'M.Sc. thesis',
-      place: 'University of Bremen',
-      status: 'Ongoing',
-    },
-    {
-      name: 'Hendrik Peper',
-      level: 'M.Sc. thesis',
-      place: 'University of Oldenburg',
-      status: 'Ongoing',
-    },
-    {
       name: 'Mohamed Ward, Anas Bayoumi, Nada Morad and Sandy Zaky',
       level: 'B.Sc. graduation project',
       place: 'Cairo University',
